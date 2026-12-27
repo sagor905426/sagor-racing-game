@@ -40,6 +40,10 @@
   .how{font-size:clamp(13px,3.6vw,15px);color:#a5b4fc;line-height:1.7}
   .bigbtn{margin-top:6px;border:none;cursor:pointer;color:#fff;font-weight:900;letter-spacing:.5px;font-size:clamp(19px,5vw,24px);padding:15px 44px;border-radius:999px;background:linear-gradient(92deg,#ff00c8,#7c3aed 55%,#00b8ff);box-shadow:0 10px 34px rgba(255,0,200,.45),inset 0 2px 0 rgba(255,255,255,.45);transition:transform .12s}
   .bigbtn:hover{transform:scale(1.05)} .bigbtn:active{transform:scale(.96)}
+  #btnStart{width:min(94vw,580px);min-height:104px;font-size:clamp(30px,8vw,44px);padding:24px 28px;border:4px solid rgba(255,255,255,.75);animation:startPulse 1.1s ease-in-out infinite alternate}
+  @keyframes startPulse{from{transform:scale(1)}to{transform:scale(1.045)}}
+  .tap-anywhere{width:min(94vw,580px);background:rgba(5,60,35,.88);border:2px solid #4ade80;border-radius:20px;padding:14px 16px;font-size:clamp(20px,5.5vw,28px);font-weight:900;line-height:1.35;color:#ecfdf5;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  #startScreen{cursor:pointer}
   .installbtn{background:linear-gradient(92deg,#059669,#16a34a 55%,#00b8ff);box-shadow:0 10px 34px rgba(22,163,74,.5),inset 0 2px 0 rgba(255,255,255,.45);font-size:clamp(17px,4.6vw,21px);padding:13px 36px}
   .install-help{max-width:min(560px,94vw);background:rgba(5,40,30,.75);border:1.5px solid rgba(74,222,128,.65);border-radius:16px;padding:14px 18px;font-size:clamp(14px,4vw,16px);line-height:1.75;color:#d1fae5;text-align:left}
   .install-help b{color:#ffd54a}
@@ -217,6 +221,7 @@
     .level-btn .level-name{font-size:16px}
     .level-btn .level-desc{font-size:10.5px}
     .score-line{font-size:16px}.best-line{font-size:14px}
+    #btnStart{min-height:76px;font-size:clamp(26px,7vh,36px);padding:16px 28px}
     #btnStart,#btnRestart,#btnWinRestart{position:sticky;bottom:6px;z-index:3;
       box-shadow:0 10px 34px rgba(255,0,200,.65),0 0 0 3px rgba(255,255,255,.35)}
     #mapScreen{padding:6px}
@@ -343,7 +348,8 @@
         </div>
       </div>
       <div class="best-line">⭐ Best Score / সেরা স্কোর: <span id="bestStart">0</span></div>
-      <button class="bigbtn" id="btnStart">▶ খেলা শুরু / START</button>
+      <div class="tap-anywhere">👆 স্ক্রিনের যেকোনো জায়গায় চাপ দিলেই খেলা শুরু হবে</div>
+      <button class="bigbtn" id="btnStart" type="button">▶ খেলা শুরু / START</button>
       <div class="dl-row">
         <button class="bigbtn tiltbtn" id="btnTiltStart" type="button" aria-pressed="false">📱 টিল্ট: START চাপলেই অটো চালু হবে</button>
         <button class="bigbtn installbtn" id="btnInstall">📱 ডাউনলোড / ইনস্টল করো</button>
@@ -3439,6 +3445,7 @@ function continueEndless(){
   initAudio();setEngine(true);
 }
 function start(){
+  if(state==="playing"&&el("startScreen").classList.contains("hidden"))return;
   initAudio();autoEnableTilt();maybeAutoFullscreen();reset();state="playing";
   el("startScreen").classList.add("hidden");
   el("overScreen").classList.add("hidden");
@@ -3561,8 +3568,21 @@ function togglePause(){
   if(state==="playing"){state="paused";el("pauseScreen").classList.remove("hidden");setEngine(false);}
   else if(state==="paused"){state="playing";el("pauseScreen").classList.add("hidden");initAudio();setEngine(true);}
 }
-el("btnStart").addEventListener("pointerdown",()=>initAudio());
-el("btnStart").addEventListener("click",start);
+el("btnStart").addEventListener("pointerdown",e=>{e.stopPropagation();initAudio();});
+el("btnStart").addEventListener("click",e=>{e.stopPropagation();start();});
+// Easy start for Sagor: tap ANYWHERE on start screen (not buttons/links/level picker)
+// starts game; start() auto-requests tilt permission from this same tap.
+(function(){
+  const scr=el("startScreen");let down=null;
+  const interactive=t=>t&&t.closest&&t.closest("button,a,input,select,textarea,.level-picker,.install-help");
+  scr.addEventListener("pointerdown",e=>{down=interactive(e.target)?null:{x:e.clientX,y:e.clientY,t:performance.now()};});
+  scr.addEventListener("pointerup",e=>{
+    if(!down||interactive(e.target))return;
+    const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y),dt=performance.now()-down.t;down=null;
+    if(moved<14&&dt<700){e.preventDefault();start();}
+  });
+  scr.addEventListener("pointercancel",()=>down=null);
+})();
 window.addEventListener("pointerdown",()=>initAudio(),{once:true});
 window.addEventListener("keydown",()=>initAudio(),{once:true});
 el("btnRestart").addEventListener("click",start);

@@ -1080,8 +1080,13 @@ function drawTesla(x,y,w,h,tilt){
   // Third-person chase cam: Sagor's white Tesla van seen from BEHIND,
   // a bit farther ahead on the display (সাগরের টেসলা + SAGOR plate).
   const gm=playerVanGeom(),vw=gm.w,vh=gm.h;
-  const bob=(state==="playing"&&speed>10)?Math.sin(performance.now()/90)*Math.min(2.2,speed/H*2.2):0;
+  const brakingNow=state==="playing"&&keys.down;
+  // Suspension: two gentle frequencies (road ripple + body heave), scaled
+  // by speed; tiny vertical squash sells weight without hurting perf.
+  const spdK=state==="playing"?Math.min(1,speed/Math.max(1,H*0.9)):0;
+  const bob=spdK>0.03?(Math.sin(fxTime*21)*1.15+Math.sin(fxTime*8.3+1.2)*0.85)*spdK:0;
   ctx.save();ctx.translate(gm.x,gm.groundY+bob);ctx.rotate((tilt||0)*0.95); // body roll
+  ctx.scale(1,1-Math.abs(bob)*0.0035); // suspension squash
   if(invincible>0){
     if(Math.floor(performance.now()/160)%2===0)ctx.globalAlpha=0.45; // blink
     ctx.strokeStyle="rgba(125,211,252,.9)";ctx.lineWidth=3;
@@ -1089,17 +1094,48 @@ function drawTesla(x,y,w,h,tilt){
     ctx.beginPath();ctx.ellipse(0,-vh*0.48,vw*0.62,vh*0.56,0,0,6.29);ctx.stroke();
     ctx.shadowBlur=sb(0);
   }
-  // ground shadow
-  ctx.fillStyle="rgba(0,0,0,.48)";
-  ctx.beginPath();ctx.ellipse(0,-2,vw*0.56,vh*0.055,0,0,6.29);ctx.fill();
-  // rear wheels (black, squared arches)
+  // Layered ground shadow: wide sun-cast shade, tight contact shadow,
+  // dark patches under each tyre, red pool on the road while braking.
+  const shg=ctx.createRadialGradient(-vw*0.10,0,4,-vw*0.10,0,vw*0.72);
+  shg.addColorStop(0,"rgba(2,12,8,.46)");shg.addColorStop(0.62,"rgba(2,12,8,.30)");
+  shg.addColorStop(1,"rgba(2,12,8,0)");
+  ctx.fillStyle=shg;ctx.beginPath();ctx.ellipse(-vw*0.10,1,vw*0.72,vh*0.085,0,0,6.29);ctx.fill();
+  ctx.fillStyle="rgba(0,0,0,.52)";
+  ctx.beginPath();ctx.ellipse(0,-2,vw*0.55,vh*0.052,0,0,6.29);ctx.fill();
+  ctx.fillStyle="rgba(0,0,0,.62)";
+  for(const side of[-1,1]){ctx.beginPath();ctx.ellipse(side*vw*0.40,-1,vw*0.105,vh*0.030,0,0,6.29);ctx.fill();}
+  if(brakingNow){
+    const brg=ctx.createRadialGradient(0,vh*0.035,2,0,vh*0.035,vw*0.58);
+    brg.addColorStop(0,"rgba(239,68,68,.42)");brg.addColorStop(1,"rgba(239,68,68,0)");
+    ctx.fillStyle=brg;ctx.beginPath();ctx.ellipse(0,vh*0.035,vw*0.58,vh*0.075,0,0,6.29);ctx.fill();
+  }
+  // Rear wheels: squared arch shadow, treaded tyre, sidewall ring,
+  // alloy rim with spokes + lug nuts, mudflap behind each wheel.
   for(const side of[-1,1]){
-    const wx=side*vw*0.40-vw*0.075;
-    ctx.fillStyle="#0b0f16";roundRect(wx,-vh*0.20,vw*0.15,vh*0.20,5);ctx.fill();
-    ctx.fillStyle="#1f2937";ctx.beginPath();
-    ctx.ellipse(side*vw*0.40,-vh*0.055,vw*0.052,vh*0.052,0,0,6.29);ctx.fill();
-    ctx.fillStyle="#9ca3af";ctx.beginPath();
-    ctx.ellipse(side*vw*0.40,-vh*0.055,vw*0.024,vh*0.024,0,0,6.29);ctx.fill();
+    const cx=side*vw*0.40,wx=cx-vw*0.082;
+    ctx.fillStyle="#05080e";roundRect(wx-vw*0.012,-vh*0.215,vw*0.188,vh*0.215,6);ctx.fill(); // arch cavity
+    const tg=ctx.createLinearGradient(wx,0,wx+vw*0.164,0);
+    tg.addColorStop(0,"#05070a");tg.addColorStop(0.45,"#232a33");tg.addColorStop(0.72,"#11161d");tg.addColorStop(1,"#04060a");
+    ctx.fillStyle=tg;roundRect(wx,-vh*0.205,vw*0.164,vh*0.205,7);ctx.fill();
+    // tread blocks scrolling with distance (cheap: 5 lines per tyre)
+    ctx.strokeStyle="rgba(148,163,184,.34)";ctx.lineWidth=Math.max(1,vw*0.004);
+    const treadOff=((distance*0.55)%1)*vh*0.045;
+    for(let i=0;i<5;i++){const ty=-vh*0.19+i*vh*0.045+treadOff;
+      if(ty>-vh*0.012)continue;
+      ctx.beginPath();ctx.moveTo(wx+vw*0.012,ty);ctx.lineTo(cx,ty+vh*0.012);ctx.lineTo(wx+vw*0.152,ty);ctx.stroke();}
+    // sidewall + rim face
+    ctx.fillStyle="#151b23";ctx.beginPath();ctx.ellipse(cx,-vh*0.062,vw*0.058,vh*0.058,0,0,6.29);ctx.fill();
+    ctx.strokeStyle="rgba(203,213,225,.28)";ctx.lineWidth=1.2;ctx.stroke();
+    const rg=ctx.createRadialGradient(cx-vw*0.014,-vh*0.080,1,cx,-vh*0.062,vw*0.042);
+    rg.addColorStop(0,"#e5e7eb");rg.addColorStop(0.55,"#8b95a3");rg.addColorStop(1,"#3f4753");
+    ctx.fillStyle=rg;ctx.beginPath();ctx.ellipse(cx,-vh*0.062,vw*0.040,vh*0.040,0,0,6.29);ctx.fill();
+    ctx.strokeStyle="#2b323c";ctx.lineWidth=Math.max(1.4,vw*0.007); // spokes
+    for(let i=0;i<5;i++){const a=distance*0.9+i*1.257;
+      ctx.beginPath();ctx.moveTo(cx,-vh*0.062);
+      ctx.lineTo(cx+Math.cos(a)*vw*0.034,-vh*0.062+Math.sin(a)*vh*0.034);ctx.stroke();}
+    ctx.fillStyle="#d7dde6";ctx.beginPath();ctx.arc(cx,-vh*0.062,Math.max(2,vw*0.011),0,6.29);ctx.fill();
+    ctx.fillStyle="rgba(10,14,20,.85)"; // mudflap
+    roundRect(cx-vw*0.070,-vh*0.045,vw*0.14,vh*0.045,3);ctx.fill();
   }
   // side slivers (slab sides receding forward)
   for(const side of[-1,1]){
@@ -1121,22 +1157,44 @@ function drawTesla(x,y,w,h,tilt){
   }
   // main rear body: white slab, slightly narrower at the roof
   const g=ctx.createLinearGradient(-vw/2,0,vw/2,0);
-  g.addColorStop(0,"#94a3b8");g.addColorStop(0.18,"#e2e8f0");g.addColorStop(0.5,"#ffffff");
-  g.addColorStop(0.82,"#e2e8f0");g.addColorStop(1,"#94a3b8");
-  ctx.fillStyle=g;ctx.beginPath();
-  ctx.moveTo(-vw*0.44,-vh*0.06);ctx.lineTo(-vw*0.46,-vh*0.88);
-  ctx.quadraticCurveTo(-vw*0.46,-vh*0.985,-vw*0.36,-vh*0.99);
-  ctx.lineTo(vw*0.36,-vh*0.99);
-  ctx.quadraticCurveTo(vw*0.46,-vh*0.985,vw*0.46,-vh*0.88);
-  ctx.lineTo(vw*0.44,-vh*0.06);
-  ctx.quadraticCurveTo(vw*0.44,-vh*0.015,vw*0.38,-vh*0.015);
-  ctx.lineTo(-vw*0.38,-vh*0.015);
-  ctx.quadraticCurveTo(-vw*0.44,-vh*0.015,-vw*0.44,-vh*0.06);
-  ctx.closePath();ctx.fill();
-  ctx.strokeStyle="#475569";ctx.lineWidth=Math.max(1.6,vw*0.006);ctx.stroke();
+  g.addColorStop(0,"#7d8ca3");g.addColorStop(0.10,"#c3cedd");g.addColorStop(0.24,"#f4f7fb");
+  g.addColorStop(0.48,"#ffffff");g.addColorStop(0.72,"#eef2f7");g.addColorStop(0.90,"#bfcbd9");
+  g.addColorStop(1,"#76869c");
+  const bodyPath=()=>{ctx.beginPath();
+    ctx.moveTo(-vw*0.44,-vh*0.06);ctx.lineTo(-vw*0.46,-vh*0.88);
+    ctx.quadraticCurveTo(-vw*0.46,-vh*0.985,-vw*0.36,-vh*0.99);
+    ctx.lineTo(vw*0.36,-vh*0.99);
+    ctx.quadraticCurveTo(vw*0.46,-vh*0.985,vw*0.46,-vh*0.88);
+    ctx.lineTo(vw*0.44,-vh*0.06);
+    ctx.quadraticCurveTo(vw*0.44,-vh*0.015,vw*0.38,-vh*0.015);
+    ctx.lineTo(-vw*0.38,-vh*0.015);
+    ctx.quadraticCurveTo(-vw*0.44,-vh*0.015,-vw*0.44,-vh*0.06);
+    ctx.closePath();};
+  ctx.fillStyle=g;bodyPath();ctx.fill();
+  // Paint shading clipped to the body: sky light from above, darker
+  // lower valance, soft vertical highlight bands (clear-coat feel).
+  ctx.save();bodyPath();ctx.clip();
+  const vg=ctx.createLinearGradient(0,-vh,0,0);
+  vg.addColorStop(0,"rgba(255,255,255,.34)");vg.addColorStop(0.34,"rgba(255,255,255,0)");
+  vg.addColorStop(0.78,"rgba(100,116,139,.10)");vg.addColorStop(1,"rgba(51,65,85,.34)");
+  ctx.fillStyle=vg;ctx.fillRect(-vw*0.47,-vh,vw*0.94,vh);
+  ctx.fillStyle="rgba(255,255,255,.42)";ctx.fillRect(-vw*0.315,-vh*0.99,vw*0.045,vh*0.97);
+  ctx.fillStyle="rgba(255,255,255,.22)";ctx.fillRect(vw*0.205,-vh*0.99,vw*0.075,vh*0.97);
+  ctx.fillStyle="rgba(71,85,105,.20)";ctx.fillRect(-vw*0.455,-vh*0.99,vw*0.035,vh*0.97);
+  ctx.fillRect(vw*0.42,-vh*0.99,vw*0.035,vh*0.97);
+  ctx.restore();
+  ctx.strokeStyle="#475569";ctx.lineWidth=Math.max(1.6,vw*0.006);bodyPath();ctx.stroke();
+  // Panel creases + centre tailgate split + hinges
+  ctx.strokeStyle="rgba(100,116,139,.42)";ctx.lineWidth=Math.max(1,vw*0.0035);
+  for(const side of[-1,1]){ctx.beginPath();
+    ctx.moveTo(side*vw*0.425,-vh*0.575);ctx.lineTo(side*vw*0.425,-vh*0.14);ctx.stroke();}
+  ctx.strokeStyle="rgba(100,116,139,.34)";
+  ctx.beginPath();ctx.moveTo(0,-vh*0.575);ctx.lineTo(0,-vh*0.285);ctx.stroke();
+  ctx.fillStyle="#64748b";
+  roundRect(-vw*0.30,-vh*0.592,vw*0.055,vh*0.016,2);ctx.fill();
+  roundRect(vw*0.245,-vh*0.592,vw*0.055,vh*0.016,2);ctx.fill();
   // roof edge + high brake light strip
   ctx.fillStyle="#e2e8f0";roundRect(-vw*0.37,-vh*0.995,vw*0.74,vh*0.035,4);ctx.fill();
-  const brakingNow=state==="playing"&&keys.down;
   ctx.fillStyle=brakingNow?"#ff1a1a":"#b91c1c";
   ctx.shadowColor="#ef4444";ctx.shadowBlur=sb(brakingNow?22:6);
   roundRect(-vw*0.16,-vh*0.965,vw*0.32,vh*0.022,3);ctx.fill();ctx.shadowBlur=sb(0);
@@ -1145,20 +1203,37 @@ function drawTesla(x,y,w,h,tilt){
   const wg=ctx.createLinearGradient(0,gy,0,gy+gh);
   wg.addColorStop(0,"#1e3a5f");wg.addColorStop(0.5,"#0b1220");wg.addColorStop(1,"#164e63");
   ctx.fillStyle=wg;roundRect(-vw*0.415,gy,vw*0.83,gh,Math.max(5,vw*0.03));ctx.fill();
-  ctx.strokeStyle="#334155";ctx.lineWidth=1.6;ctx.stroke();
+  ctx.strokeStyle="#1e293b";ctx.lineWidth=Math.max(2,vw*0.008);ctx.stroke();
+  // Interior depth: darker cabin floor, faint defroster lines
+  const ig=ctx.createLinearGradient(0,gy,0,gy+gh);
+  ig.addColorStop(0,"rgba(125,211,252,.20)");ig.addColorStop(0.45,"rgba(0,0,0,0)");
+  ig.addColorStop(1,"rgba(0,0,0,.46)");
+  ctx.fillStyle=ig;roundRect(-vw*0.405,gy+2,vw*0.81,gh-4,Math.max(4,vw*0.026));ctx.fill();
+  ctx.strokeStyle="rgba(251,146,60,.16)";ctx.lineWidth=1;
+  for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(-vw*0.39,gy+gh*i/5);ctx.lineTo(vw*0.39,gy+gh*i/5);ctx.stroke();}
   let shown=passengers;
   if(boarding)for(let i=0;i<3;i++)if((boarding.t-0.35-i*0.5)/1.35>=1)shown++;
   shown=Math.min(9,shown);
   for(let i=0;i<9;i++){
     const col=i%5,row=Math.floor(i/5);
     const sx=-vw*0.32+col*vw*0.16,sy=gy+gh*(0.42+row*0.40);
-    ctx.fillStyle="rgba(226,232,240,.9)"; // seat back
+    ctx.fillStyle="rgba(15,23,42,.55)"; // seat shadow in the cabin
+    roundRect(sx-vw*0.052,sy+gh*0.035,vw*0.116,gh*0.34,4);ctx.fill();
+    const seatG=ctx.createLinearGradient(sx-vw*0.058,0,sx+vw*0.058,0);
+    seatG.addColorStop(0,"#94a3b8");seatG.addColorStop(0.5,"#e8eef5");seatG.addColorStop(1,"#7c8a9c");
+    ctx.fillStyle=seatG; // seat back with headrest shading
     roundRect(sx-vw*0.058,sy,vw*0.116,gh*0.34,4);ctx.fill();
+    ctx.strokeStyle="rgba(71,85,105,.45)";ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(sx-vw*0.045,sy+gh*0.10);ctx.lineTo(sx+vw*0.045,sy+gh*0.10);ctx.stroke();
     if(i<shown){
       const pp2=PEOPLE[i%PEOPLE.length];
       ctx.fillStyle=pp2.cloth;ctx.beginPath();
       ctx.ellipse(sx,sy+gh*0.05,vw*0.052,gh*0.13,0,Math.PI,0);ctx.fill();
       ctx.fillStyle=pp2.skin;ctx.beginPath();ctx.arc(sx,sy-gh*0.06,vw*0.040,0,6.29);ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.30)";ctx.beginPath(); // rim light on head
+      ctx.arc(sx-vw*0.014,sy-gh*0.082,vw*0.020,0,6.29);ctx.fill();
+      ctx.fillStyle="rgba(0,0,0,.16)";ctx.beginPath(); // soft face shade
+      ctx.ellipse(sx+vw*0.018,sy-gh*0.045,vw*0.020,gh*0.045,0,0,6.29);ctx.fill();
       ctx.fillStyle=pp2.hair;ctx.beginPath();
       ctx.arc(sx,sy-gh*0.085,vw*0.042,Math.PI*0.95,Math.PI*2.05);ctx.fill();
       if(pp2.hairStyle==="long"||pp2.hairStyle==="hijab"){
@@ -1170,11 +1245,30 @@ function drawTesla(x,y,w,h,tilt){
   // driver silhouette, front-left through the glass
   ctx.fillStyle="rgba(248,250,252,.92)";ctx.beginPath();
   ctx.arc(-vw*0.335,gy+gh*0.30,vw*0.038,0,6.29);ctx.fill();
-  const refl=((fxTime*0.14)%1.6)-0.8; // animated glass reflection sweep
-  ctx.fillStyle="rgba(125,211,252,.30)";ctx.beginPath();
+  // Animated sky reflection, clipped inside the rear glass + a fixed
+  // soft sky band at the top of the glass.
+  ctx.save();roundRect(-vw*0.415,gy,vw*0.83,gh,Math.max(5,vw*0.03));ctx.clip();
+  const skyG=ctx.createLinearGradient(0,gy,0,gy+gh*0.55);
+  skyG.addColorStop(0,"rgba(186,230,253,.34)");skyG.addColorStop(1,"rgba(186,230,253,0)");
+  ctx.fillStyle=skyG;ctx.fillRect(-vw*0.415,gy,vw*0.83,gh*0.55);
+  const refl=((fxTime*0.14)%1.6)-0.8;
+  ctx.fillStyle="rgba(191,219,254,.30)";ctx.beginPath();
   ctx.moveTo(vw*(refl-0.34),gy+gh);ctx.lineTo(vw*(refl-0.02),gy);
   ctx.lineTo(vw*(refl+0.14),gy);ctx.lineTo(vw*(refl-0.16),gy+gh);
   ctx.closePath();ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.16)";ctx.beginPath();
+  ctx.moveTo(vw*(refl+0.20),gy+gh);ctx.lineTo(vw*(refl+0.40),gy);
+  ctx.lineTo(vw*(refl+0.48),gy);ctx.lineTo(vw*(refl+0.30),gy+gh);
+  ctx.closePath();ctx.fill();
+  ctx.restore();
+  // Rear wiper parked diagonally + washer nozzle
+  ctx.strokeStyle="#0f172a";ctx.lineCap="round";
+  ctx.lineWidth=Math.max(2.4,vw*0.010);
+  ctx.beginPath();ctx.moveTo(vw*0.05,gy+gh*0.96);ctx.lineTo(-vw*0.20,gy+gh*0.42);ctx.stroke();
+  ctx.lineWidth=Math.max(3.2,vw*0.014);
+  ctx.beginPath();ctx.moveTo(-vw*0.20,gy+gh*0.42);ctx.lineTo(-vw*0.315,gy+gh*0.20);ctx.stroke();
+  ctx.fillStyle="#0f172a";ctx.beginPath();ctx.arc(vw*0.05,gy+gh*0.96,Math.max(2.5,vw*0.012),0,6.29);ctx.fill();
+  ctx.lineCap="butt";
   ctx.fillStyle="#f1f5f9"; // white pillars
   for(let i=1;i<4;i++)ctx.fillRect(-vw*0.415+vw*0.83*i/4-2,gy,4,gh);
   // TESLA lettering + car name + SAGOR plate on the tail
@@ -1202,25 +1296,70 @@ function drawTesla(x,y,w,h,tilt){
     ctx.fillStyle=bg;ctx.beginPath();ctx.ellipse(0,-vh*0.16,vw*0.62,vh*0.20,0,0,6.29);ctx.fill();
   }
   for(const side of[-1,1]){
-    ctx.fillStyle=brakingNow?"#ff1a1a":"#dc2626";
-    ctx.shadowColor="#ef4444";ctx.shadowBlur=sb(brakingNow?30:12);
-    roundRect(side<0?-vw*0.445:vw*0.335,-vh*0.27,vw*0.11,vh*(brakingNow?0.15:0.12),5);ctx.fill();
-    ctx.shadowBlur=sb(0);ctx.fillStyle="rgba(255,255,255,.85)";
-    ctx.fillRect(side<0?-vw*0.425:vw*0.355,-vh*0.255,vw*0.07,3);
+    const lx=side<0?-vw*0.445:vw*0.335,lw=vw*0.11,ly=-vh*0.27,lh=vh*0.15;
+    // per-lamp glow halo (radial gradient, no extra shadowBlur cost)
+    const lg=ctx.createRadialGradient(lx+lw/2,ly+lh/2,2,lx+lw/2,ly+lh/2,vw*0.20);
+    lg.addColorStop(0,brakingNow?"rgba(255,45,45,.80)":"rgba(220,38,38,.42)");
+    lg.addColorStop(1,"rgba(220,38,38,0)");
+    ctx.fillStyle=lg;ctx.beginPath();ctx.ellipse(lx+lw/2,ly+lh/2,vw*0.20,vh*0.15,0,0,6.29);ctx.fill();
+    ctx.fillStyle="#18060a";roundRect(lx-vw*0.006,ly-vh*0.006,lw+vw*0.012,lh+vh*0.012,6);ctx.fill(); // housing
+    const lampG=ctx.createLinearGradient(lx,ly,lx,ly+lh);
+    lampG.addColorStop(0,brakingNow?"#ff5a4d":"#e0342c");
+    lampG.addColorStop(0.55,brakingNow?"#ff1a1a":"#b91c1c");
+    lampG.addColorStop(1,"#7f1d1d");
+    ctx.fillStyle=lampG;ctx.shadowColor="#ef4444";ctx.shadowBlur=sb(brakingNow?26:10);
+    roundRect(lx,ly,lw,lh,5);ctx.fill();ctx.shadowBlur=sb(0);
+    // LED segments
+    ctx.fillStyle=brakingNow?"rgba(255,220,210,.95)":"rgba(255,180,170,.75)";
+    for(let i=0;i<3;i++)roundRect(lx+vw*0.014,ly+vh*(0.018+i*0.040),lw-vw*0.028,vh*0.020,2),ctx.fill();
+    ctx.fillStyle="#f8fafc"; // reverse-light slice
+    roundRect(lx+vw*0.014,ly+vh*0.112,lw-vw*0.028,vh*0.016,2);ctx.fill();
     ctx.fillStyle="#f59e0b"; // amber indicator slice
-    ctx.fillRect(side<0?-vw*0.445:vw*0.335,-vh*0.135,vw*0.11,vh*0.028);
+    roundRect(lx,ly+lh-vh*0.026,lw,vh*0.026,3);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.55)"; // lens highlight
+    ctx.fillRect(lx+vw*0.010,ly+vh*0.008,vw*0.018,lh-vh*0.04);
   }
-  // dark bumper + exhausts
-  ctx.fillStyle="#1f2937";roundRect(-vw*0.455,-vh*0.105,vw*0.91,vh*0.085,7);ctx.fill();
-  ctx.fillStyle="#9ca3af";
-  roundRect(-vw*0.36,-vh*0.055,vw*0.09,vh*0.032,3);ctx.fill();
-  roundRect(vw*0.27,-vh*0.055,vw*0.09,vh*0.032,3);ctx.fill();
+  // Bumper: shaded plastic, step-pad ribs, parking sensors, diffuser
+  // fins, chrome exhaust tips with dark bores, tow-eye cover.
+  const bumpG=ctx.createLinearGradient(0,-vh*0.11,0,-vh*0.01);
+  bumpG.addColorStop(0,"#39434f");bumpG.addColorStop(0.35,"#1f2937");bumpG.addColorStop(1,"#0b1017");
+  ctx.fillStyle=bumpG;roundRect(-vw*0.455,-vh*0.105,vw*0.91,vh*0.09,7);ctx.fill();
+  ctx.strokeStyle="rgba(203,213,225,.20)";ctx.lineWidth=1.2;
+  roundRect(-vw*0.455,-vh*0.105,vw*0.91,vh*0.09,7);ctx.stroke();
+  ctx.strokeStyle="rgba(148,163,184,.30)";ctx.lineWidth=Math.max(1,vw*0.003);
+  for(let i=0;i<9;i++){const rx=-vw*0.20+i*vw*0.05;
+    ctx.beginPath();ctx.moveTo(rx,-vh*0.098);ctx.lineTo(rx,-vh*0.082);ctx.stroke();}
+  ctx.fillStyle="#0a0f16"; // parking sensors
+  for(const px of[-0.34,-0.12,0.12,0.34]){ctx.beginPath();
+    ctx.arc(vw*px,-vh*0.062,Math.max(2,vw*0.010),0,6.29);ctx.fill();
+    ctx.fillStyle="rgba(203,213,225,.5)";ctx.beginPath();
+    ctx.arc(vw*px-1,-vh*0.065,Math.max(0.8,vw*0.0035),0,6.29);ctx.fill();ctx.fillStyle="#0a0f16";}
+  ctx.fillStyle="#05080d"; // diffuser fins
+  for(let i=0;i<5;i++){const fx2=-vw*0.16+i*vw*0.08;
+    ctx.beginPath();ctx.moveTo(fx2,-vh*0.038);ctx.lineTo(fx2+vw*0.035,-vh*0.038);
+    ctx.lineTo(fx2+vw*0.022,-vh*0.012);ctx.lineTo(fx2+vw*0.008,-vh*0.012);ctx.closePath();ctx.fill();}
+  for(const ex of[-vw*0.36,vw*0.27]){ // chrome exhaust tips
+    const exG=ctx.createLinearGradient(ex,0,ex+vw*0.09,0);
+    exG.addColorStop(0,"#6b7280");exG.addColorStop(0.45,"#e5e7eb");exG.addColorStop(1,"#4b5563");
+    ctx.fillStyle=exG;roundRect(ex,-vh*0.055,vw*0.09,vh*0.034,4);ctx.fill();
+    ctx.fillStyle="#05070a";roundRect(ex+vw*0.014,-vh*0.048,vw*0.062,vh*0.020,3);ctx.fill();
+  }
+  ctx.strokeStyle="rgba(148,163,184,.4)";ctx.lineWidth=1; // tow-eye cover
+  roundRect(vw*0.40,-vh*0.085,vw*0.045,vh*0.045,3);ctx.stroke();
   // clear-coat gloss
   const tgl=ctx.createLinearGradient(-vw/2,0,vw/2,0);
   tgl.addColorStop(0,"rgba(71,85,105,.28)");tgl.addColorStop(0.16,"rgba(255,255,255,.5)");
   tgl.addColorStop(0.42,"rgba(255,255,255,0)");tgl.addColorStop(0.68,"rgba(255,255,255,.32)");
   tgl.addColorStop(1,"rgba(71,85,105,.30)");
+  ctx.save();bodyPath();ctx.clip();
   ctx.fillStyle=tgl;ctx.fillRect(-vw*0.46,-vh*0.99,vw*0.92,vh*0.97);
+  // specular sun streak travelling slowly across the paint
+  const spec=((fxTime*0.07)%1.5)-0.75;
+  const spg=ctx.createLinearGradient(vw*(spec-0.10),0,vw*(spec+0.10),0);
+  spg.addColorStop(0,"rgba(255,255,255,0)");spg.addColorStop(0.5,"rgba(255,255,255,.20)");
+  spg.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=spg;ctx.fillRect(vw*(spec-0.10),-vh,vw*0.20,vh);
+  ctx.restore();
   ctx.restore();
 }
 

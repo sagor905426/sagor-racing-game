@@ -43,6 +43,13 @@
   .installbtn{background:linear-gradient(92deg,#059669,#16a34a 55%,#00b8ff);box-shadow:0 10px 34px rgba(22,163,74,.5),inset 0 2px 0 rgba(255,255,255,.45);font-size:clamp(17px,4.6vw,21px);padding:13px 36px}
   .install-help{max-width:min(560px,94vw);background:rgba(5,40,30,.75);border:1.5px solid rgba(74,222,128,.65);border-radius:16px;padding:14px 18px;font-size:clamp(14px,4vw,16px);line-height:1.75;color:#d1fae5;text-align:left}
   .install-help b{color:#ffd54a}
+  .dl-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;max-width:min(640px,96vw)}
+  .dl-row .bigbtn{margin-top:0}
+  a.bigbtn{text-decoration:none;display:inline-block}
+  .sharebtn{background:linear-gradient(92deg,#f59e0b,#ec4899 60%,#7c3aed);box-shadow:0 10px 34px rgba(236,72,153,.45),inset 0 2px 0 rgba(255,255,255,.45);font-size:clamp(16px,4.4vw,20px);padding:13px 30px}
+  .zipbtn{background:linear-gradient(92deg,#0ea5e9,#2563eb 60%,#1e40af);box-shadow:0 10px 34px rgba(37,99,235,.45),inset 0 2px 0 rgba(255,255,255,.45);font-size:clamp(15px,4.2vw,19px);padding:13px 28px}
+  #shareToast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);z-index:50;background:rgba(6,40,28,.94);border:1.5px solid #4ade80;color:#d1fae5;font-weight:800;font-size:clamp(14px,4vw,17px);padding:12px 22px;border-radius:999px;box-shadow:0 14px 40px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:94vw;text-align:center}
+  #shareToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .score-line{font-size:clamp(18px,5vw,24px);font-weight:800}
   .best-line{color:#ffd54a;font-weight:800;font-size:clamp(15px,4vw,19px)}
   .level-picker{width:min(640px,96vw);background:rgba(8,10,40,.62);border:1.5px solid rgba(0,229,255,.45);border-radius:20px;padding:13px 14px 15px;box-shadow:0 14px 36px rgba(0,0,0,.38)}
@@ -245,12 +252,18 @@
       </div>
       <div class="best-line">⭐ Best Score / সেরা স্কোর: <span id="bestStart">0</span></div>
       <button class="bigbtn" id="btnStart">▶ খেলা শুরু / START</button>
-      <button class="bigbtn installbtn" id="btnInstall">📱 মোবাইলে ইনস্টল করো</button>
+      <div class="dl-row">
+        <button class="bigbtn installbtn" id="btnInstall">📱 ডাউনলোড / ইনস্টল করো</button>
+        <button class="bigbtn sharebtn" id="btnShare" type="button">📤 শেয়ার করো</button>
+        <a class="bigbtn zipbtn" id="btnZip" href="https://github.com/sagor905426/sagor-racing-game/archive/refs/heads/main.zip" download>⬇️ অফলাইন ZIP ডাউনলোড</a>
+      </div>
+      <div class="how" style="margin-top:-4px">📱 <b style="color:#4ade80">ডাউনলোড / ইনস্টল</b> চাপ দিলে ফোনে অ্যাপের মতো বসবে • 📤 <b style="color:#f9a8d4">শেয়ার</b> করে বন্ধুদের পাঠাও • ⬇️ ZIP নামিয়ে ইন্টারনেট ছাড়াও খেলো</div>
       <div class="install-help hidden" id="installHelp">
         📱 <b>মোবাইলে ইনস্টল করার উপায়:</b><br>
         🤖 <b>Android (Chrome):</b> উপরে ডানদিকের <b>⋮</b> মেনুতে চাপ দাও → <b>“Install app”</b> অথবা <b>“Add to Home screen”</b> → <b>Install</b><br>
         🍎 <b>iPhone (Safari):</b> নিচের <b>Share ⬆️</b> বাটনে চাপ দাও → <b>“Add to Home Screen”</b> → <b>Add</b><br>
-        ✅ ইনস্টল হলে হোম স্ক্রিনে <b>“সাগরের টেসলা”</b> আইকন আসবে — অ্যাপের মতো খুলবে, ইন্টারনেট ছাড়াও খেলা যাবে!
+        ✅ ইনস্টল হলে হোম স্ক্রিনে <b>“সাগরের টেসলা”</b> আইকন আসবে — অ্যাপের মতো খুলবে, ইন্টারনেট ছাড়াও খেলা যাবে!<br>
+        ⬇️ <b>ZIP ডাউনলোড:</b> “অফলাইন ZIP ডাউনলোড” বাটনে ফাইলটা নামাও → ZIP খুলে <b>index.html</b> ব্রাউজারে খুললেই খেলা যাবে।
       </div>
     </div>
     <div class="overlay hidden" id="overScreen">
@@ -3537,6 +3550,53 @@ requestAnimationFrame(loop);
     }
   });
 
+  // ---- Share: native share sheet, else copy the game link ----
+  var GAME_URL = "https://sagor905426.github.io/sagor-racing-game/";
+  var toast = document.getElementById("shareToast");
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+  }
+  function copyGameLink(){
+    function done(){ showToast("✅ গেমের লিংক কপি হয়েছে! বন্ধুদের পাঠিয়ে দাও 📤"); }
+    function fail(){ showToast("🔗 গেমের লিংক: " + GAME_URL); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(GAME_URL).then(done).catch(function(){ fallbackCopy(); });
+    } else { fallbackCopy(); }
+    function fallbackCopy(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = GAME_URL;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else fail();
+      } catch (err) { fail(); }
+    }
+  }
+  var btnShare = document.getElementById("btnShare");
+  if (btnShare) btnShare.addEventListener("click", function(){
+    var shareData = {
+      title: "সাগরের টেসলা — Sagor Racing",
+      text: "🚐 আমার বানানো গেম খেলো! বেখৈরহাটি টু নেত্রকোনা — সাগরের টেসলা 🏁 ফোনে ডাউনলোড/ইনস্টল করে খেলা যাবে:",
+      url: GAME_URL
+    };
+    if (navigator.share) {
+      navigator.share(shareData).catch(function(err){
+        // User cancelled the share sheet: stay quiet. Anything else: copy link.
+        if (!err || err.name !== "AbortError") copyGameLink();
+      });
+    } else {
+      copyGameLink();
+    }
+  });
+
   if ("serviceWorker" in navigator &&
       (location.protocol === "https:" || location.hostname === "localhost" ||
        location.hostname === "127.0.0.1")) {
@@ -3546,5 +3606,6 @@ requestAnimationFrame(loop);
   }
 })();
 </script>
+<div id="shareToast" role="status" aria-live="polite"></div>
 </body>
 </html>

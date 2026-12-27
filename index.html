@@ -23,14 +23,14 @@
     user-select:none;-webkit-user-select:none;touch-action:none;
   }
   #wrap{position:relative;width:100%;width:100dvw;height:100%;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-  #hud{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:8px 4px;font-weight:700;font-size:clamp(13px,3.6vw,17px);text-shadow:0 0 12px rgba(0,229,255,.8)}
-  #hud .box{background:rgba(255,255,255,.07);border:1px solid rgba(0,229,255,.35);border-radius:12px;padding:5px 12px;white-space:nowrap}
-  #hud button{background:rgba(255,255,255,.08);border:1px solid rgba(255,0,200,.45);color:#fff;border-radius:12px;padding:6px 12px;font-size:16px;cursor:pointer;font-weight:700}
+  #hud{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:3px;padding:3px 3px;font-weight:700;font-size:clamp(10px,2.6vw,13px);line-height:1.25;text-shadow:0 0 12px rgba(0,229,255,.8)}
+  #hud .box{background:rgba(255,255,255,.07);border:1px solid rgba(0,229,255,.35);border-radius:7px;padding:2px 6px;white-space:nowrap}
+  #hud button{background:rgba(255,255,255,.08);border:1px solid rgba(255,0,200,.45);color:#fff;border-radius:7px;padding:2px 6px;font-size:11px;cursor:pointer;font-weight:700}
   #hud button:active{transform:scale(.94)}
   #volWrap{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.07);
     border:1px solid rgba(255,0,200,.45);border-radius:12px;padding:2px 8px 2px 2px}
   #volWrap #btnSound{border:none;background:transparent;padding:4px 2px}
-  #volSlider{width:clamp(52px,14vw,84px);accent-color:#facc15;cursor:pointer;touch-action:auto}
+  #volSlider{width:clamp(28px,8vw,48px);accent-color:#facc15;cursor:pointer;touch-action:auto}
   #stage{position:relative;flex:1;min-height:0;min-width:0;border-radius:18px;overflow:hidden;box-shadow:0 0 0 2px rgba(0,229,255,.35),0 0 42px rgba(124,58,237,.55),0 24px 60px rgba(0,0,0,.7)}
   canvas{display:block;width:100%;height:100%;background:#0a0620}
   .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:20px;gap:12px;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,rgba(10,4,32,.55),rgba(10,4,32,.82));z-index:5}
@@ -89,30 +89,30 @@
     transform:scale(.92);box-shadow:0 0 0 8px rgba(250,204,21,.35),0 0 42px rgba(250,204,21,.95)}
   #btnHorn.honking{animation:hornShake .12s ease-in-out 4}
   @keyframes hornShake{25%{transform:scale(.92) rotate(-4deg)}75%{transform:scale(.95) rotate(4deg)}}
-  #btnTilt{font-size:15px!important;padding:7px 12px!important;background:linear-gradient(180deg,rgba(30,27,75,.92),rgba(49,46,129,.92))!important;
+  #btnTilt{font-size:10px!important;padding:2px 6px!important;background:linear-gradient(180deg,rgba(30,27,75,.92),rgba(49,46,129,.92))!important;
     border-color:rgba(165,180,252,.85)!important}
   #btnTilt.on{background:linear-gradient(180deg,#16a34a,#047857)!important;border-color:#4ade80!important;
     box-shadow:0 0 16px rgba(74,222,128,.75)}
   .tiltbtn{background:linear-gradient(92deg,#4f46e5,#0891b2 60%,#059669);box-shadow:0 10px 34px rgba(79,70,229,.5),inset 0 2px 0 rgba(255,255,255,.45);font-size:clamp(16px,4.4vw,20px);padding:13px 28px}
   .tiltbtn.on{background:linear-gradient(92deg,#16a34a,#059669 60%,#0ea5e9);box-shadow:0 0 26px rgba(74,222,128,.8)}
   #tiltBadge{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:6;display:none;
-    flex-direction:column;align-items:center;gap:5px;width:min(320px,76vw);
+    flex-direction:column;align-items:center;gap:5px;width:min(200px,54vw);
     background:rgba(6,40,28,.82);border:2px solid rgba(110,255,190,.9);border-radius:20px;
-    padding:8px 14px 10px;font-weight:900;pointer-events:none;
+    padding:3px 7px 5px;font-weight:900;pointer-events:none;
     box-shadow:0 8px 28px rgba(0,0,0,.5),0 0 22px rgba(74,222,128,.55)}
   #tiltBadge.show{display:flex}
   #tiltBadge.warn{background:rgba(69,26,3,.88);border-color:#fbbf24;box-shadow:0 8px 28px rgba(0,0,0,.5)}
-  #tiltLabel{font-size:clamp(15px,4.2vw,19px);line-height:1.25;color:#ecfdf5;text-align:center}
+  #tiltLabel{font-size:clamp(10px,2.8vw,12px);line-height:1.25;color:#ecfdf5;text-align:center}
   .tilt-row{display:flex;align-items:center;gap:8px;width:100%}
-  #tiltArrowL,#tiltArrowR{font-size:26px;line-height:1;color:#86efac;opacity:.35;transition:opacity .12s,transform .12s}
-  #tiltPhone{display:inline-block;font-size:22px;line-height:1;transition:transform .12s}
-  #tiltTrack{position:relative;flex:1;height:14px;border-radius:999px;background:rgba(255,255,255,.25);
+  #tiltArrowL,#tiltArrowR{font-size:17px;line-height:1;color:#86efac;opacity:.35;transition:opacity .12s,transform .12s}
+  #tiltPhone{display:inline-block;font-size:15px;line-height:1;transition:transform .12s}
+  #tiltTrack{position:relative;flex:1;height:10px;border-radius:999px;background:rgba(255,255,255,.25);
     border:1px solid rgba(255,255,255,.5)}
   #tiltTrack:before{content:"";position:absolute;left:50%;top:-3px;width:2px;height:18px;background:rgba(255,255,255,.8)}
-  #tiltDot{position:absolute;left:50%;top:50%;width:26px;height:26px;border-radius:50%;
+  #tiltDot{position:absolute;left:50%;top:50%;width:18px;height:18px;border-radius:50%;
     background:radial-gradient(circle at 35% 30%,#bbf7d0,#22c55e 65%,#15803d);
     border:2px solid #ecfdf5;box-shadow:0 0 16px rgba(74,222,128,1);transform:translate(-50%,-50%)}
-  #btnMap{font-size:17px!important;padding:7px 14px!important;background:linear-gradient(180deg,rgba(5,80,50,.9),rgba(6,78,59,.9))!important;
+  #btnMap{font-size:10px!important;padding:2px 6px!important;background:linear-gradient(180deg,rgba(5,80,50,.9),rgba(6,78,59,.9))!important;
     border-color:rgba(110,255,190,.8)!important}
   #mapScreen{z-index:9;background:linear-gradient(180deg,rgba(3,20,14,.72),rgba(5,3,20,.92));padding:12px;gap:8px;justify-content:flex-start}
   #mapPanel{width:min(920px,97vw);flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;
@@ -125,7 +125,7 @@
   #mapLegend{font-size:clamp(12px,3.4vw,15px);font-weight:750;color:#dbeafe;line-height:1.5}
   #btnCloseMap{align-self:center;margin-top:0;padding:12px 38px;font-size:clamp(17px,4.6vw,21px)}
   #fuelBox{display:flex;align-items:center;gap:6px}
-  #fuelBar{width:clamp(52px,14vw,84px);height:12px;border-radius:999px;background:rgba(255,255,255,.16);
+  #fuelBar{width:clamp(26px,8vw,48px);height:7px;border-radius:999px;background:rgba(255,255,255,.16);
     border:1px solid rgba(255,255,255,.55);overflow:hidden}
   #fuelFill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#16a34a,#4ade80);
     transition:width .25s}
@@ -142,12 +142,23 @@
   @keyframes fuelPulse{50%{transform:translateX(-50%) scale(1.07)}}
   #speedBox.boost{background:rgba(5,80,50,.85);border-color:#4ade80;color:#bbf7d0}
   #speedBox.braking{background:rgba(127,29,29,.88);border-color:#f87171;color:#fecaca}
-  #autoBadge{position:absolute;top:10px;left:10px;z-index:4;background:rgba(5,80,50,.55);border:1px solid rgba(110,255,190,.6);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800;pointer-events:none}
+  #autoBadge{position:absolute;top:6px;left:6px;z-index:4;background:rgba(5,80,50,.55);border:1px solid rgba(110,255,190,.6);border-radius:999px;padding:1px 6px;font-size:9px;font-weight:800;pointer-events:none}
   .hand-hint{font-size:clamp(20px,5.6vw,27px);font-weight:900;color:#ffd54a;line-height:1.45;text-shadow:0 0 16px rgba(255,180,0,.55)}
   .hand-hint .hand{display:inline-block;font-size:1.5em;animation:handSlide 1.6s ease-in-out infinite}
   @keyframes handSlide{0%,100%{transform:translateX(-16px) rotate(-8deg)}50%{transform:translateX(16px) rotate(8deg)}}
   @media (pointer:fine){.tbtn{width:84px;height:84px;opacity:.82}.tbtn:hover{opacity:1}}
-  @media (max-width:620px){#hud .wide{display:none}}
+  @media (max-width:620px){
+    #hud{font-size:10px;gap:2px;padding:2px 2px}
+    #hud .box{padding:1px 5px;border-radius:6px}
+    #hud button{font-size:10px;padding:2px 5px;border-radius:6px}
+    #btnTilt,#btnMap{font-size:10px!important;padding:2px 5px!important}
+    #hud .wide{display:none}
+    #volWrap{padding:1px 5px 1px 1px;border-radius:8px}
+    #volSlider{width:26px}
+    #fuelBar{width:24px;height:7px}
+    #autoBadge{top:72px;left:5px}
+    #tiltBadge{top:72px}
+  }
   @media (orientation:landscape) and (max-height:540px){
     #hud{flex-wrap:nowrap;padding:4px 6px;font-size:13px;gap:4px}
     #hud .box{padding:3px 8px}#hud .wide{display:none}#credit{display:none}
@@ -166,7 +177,7 @@
 
   .van-art{width:min(540px,94vw);height:auto;filter:drop-shadow(0 14px 28px rgba(0,0,0,.55))}
   @media (orientation:landscape) and (max-height:540px){.van-art{width:min(380px,70vw)}}
-  #credit{padding:6px 0 0;text-align:center;font-size:12px;color:#818cf8}
+  #credit{padding:1px 0 0;text-align:center;font-size:9px;color:#818cf8}
   #credit a{color:#22d3ee;text-decoration:none;font-weight:700}
 </style>
 </head>
@@ -175,13 +186,13 @@
   <div id="hud">
     <div class="box">🏆 <span id="score">0</span></div>
     <div class="box">🪙 <span id="coins">0</span></div>
-    <div class="box">🧑‍🤝‍🧑 যাত্রী: <span id="passengers">0</span>/9</div>
+    <div class="box" title="যাত্রী / Passengers" aria-label="যাত্রী">🧑‍🤝‍🧑 <span id="passengers">0</span>/9</div>
     <div class="box" id="livesBox" title="সুযোগ / Lives">❤️❤️❤️</div>
-    <div class="box" id="levelBox" title="খেলার স্তর / Difficulty">🌿 স্তর: মাঝারি</div>
+    <div class="box" id="levelBox" title="খেলার স্তর / Difficulty">🌿 মাঝারি</div>
     <div class="box" id="speedBox">🚗 <span id="speed">0</span> km/h</div>
     <div class="box" id="fuelBox" aria-label="তেল">⛽ <span id="fuelBar"><span id="fuelFill" style="display:block"></span></span> <span id="fuelPct">100%</span></div>
     <div class="box wide">🚐 সাগরের টেসলা</div>
-    <button id="btnTilt" title="ফোন কাত করে স্টিয়ারিং / Tilt steering" aria-label="টিল্ট স্টিয়ারিং চালু বা বন্ধ করো" aria-pressed="false">📱 টিল্ট চালু করো</button>
+    <button id="btnTilt" title="ফোন কাত করে স্টিয়ারিং / Tilt steering" aria-label="টিল্ট স্টিয়ারিং চালু বা বন্ধ করো" aria-pressed="false">📱 টিল্ট</button>
     <button id="btnMap" title="বড় ম্যাপ / Map (M)" aria-label="বড় ম্যাপ খোলো">🗺️ ম্যাপ</button>
     <span id="volWrap"><button id="btnSound" title="শব্দ চালু/বন্ধ" aria-label="শব্দ চালু/বন্ধ">🔊</button><input id="volSlider" type="range" min="0" max="100" value="90" title="শব্দের ভলিউম" aria-label="শব্দের ভলিউম"></span>
     <button id="btnFullscreen" title="Fullscreen / ফুলস্ক্রিন" aria-label="Fullscreen">⛶</button>
@@ -556,7 +567,7 @@ function setLevel(key,save=true){
     btn.classList.toggle("selected",selected);
     btn.setAttribute("aria-pressed",selected?"true":"false");
   });
-  el("levelBox").textContent="🎚️ স্তর: "+levelText();
+  el("levelBox").textContent=levelText();
   el("finalLevel").textContent=levelText();
   el("winLevel").textContent=levelText();
 }
@@ -604,7 +615,7 @@ function updateHud(force){
   ff.style.background=fp>45?"linear-gradient(90deg,#16a34a,#4ade80)":
     fp>22?"linear-gradient(90deg,#d97706,#fbbf24)":"linear-gradient(90deg,#dc2626,#f87171)";
   hudEls.fuelBox.classList.toggle("low",fp<=22&&state==="playing");
-  hudEls.level.textContent="🎚️ স্তর: "+levelText();
+  hudEls.level.textContent=levelText();
   hudEls.finalLevel.textContent=levelText();
   hudEls.winLevel.textContent=levelText();
   hudEls.btnFuel.classList.toggle("show",
@@ -2211,14 +2222,16 @@ function drawSignboards(){
   // top route banner
   ctx.save();
   const curP=currentPlace(),nxtP=nextPlace();
-  const label=endless?"♾️ Endless — নেত্রকোনা ব্রিজ পেরিয়ে":("📍 এখন: "+curP.name+(nxtP?"  ➜  "+nxtP.name:"")+"  •  "+leftKm.toFixed(1)+" km বাকি");
-  ctx.font="800 "+Math.max(12,Math.round(W*0.034))+"px sans-serif";
-  const tw=ctx.measureText(label).width+28;
+  const label=endless?"♾️ Endless":("📍 "+curP.name+(nxtP?" ➜ "+nxtP.name:"")+" • "+leftKm.toFixed(1)+" km");
+  let rfs=clamp(Math.round(W*0.024),9,11);
+  ctx.font="800 "+rfs+"px sans-serif";
+  while(ctx.measureText(label).width>W-28&&rfs>8){rfs--;ctx.font="800 "+rfs+"px sans-serif";}
+  const tw=ctx.measureText(label).width+14;
   ctx.fillStyle="rgba(5,3,20,.68)";
-  roundRect((W-tw)/2,10,tw,34,17);ctx.fill();
-  ctx.strokeStyle="rgba(255,213,74,.65)";ctx.lineWidth=1.4;ctx.stroke();
+  roundRect((W-tw)/2,3,tw,19,10);ctx.fill();
+  ctx.strokeStyle="rgba(255,213,74,.65)";ctx.lineWidth=1.1;ctx.stroke();
   ctx.fillStyle="#fff7cc";ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.fillText(label,W/2,28);
+  ctx.fillText(label,W/2,13);
   ctx.restore();
 }
 function drawStation(st){
@@ -2844,86 +2857,95 @@ function fuelGameOver(){
   setTimeout(()=>{if(state==="over")el("overScreen").classList.remove("hidden");},500);
 }
 function drawProgress(){
-  const x0=34,x1=W-34,y=104;
+  // Compact mini-map: on phones only current + next place are labelled
+  // (all 14 names overlapped); full names live in the big map (M).
+  const mobile=W<620;
+  const panelY=24,panelH=mobile?44:68;
+  const x0=mobile?16:26,x1=W-x0,y=panelY+(mobile?27:40);
   const cur=currentPlace(),nxt=nextPlace();
   ctx.save();
-  ctx.fillStyle="rgba(5,3,20,.72)";roundRect(8,44,W-16,118,16);ctx.fill();
-  ctx.strokeStyle="rgba(0,229,255,.4)";ctx.lineWidth=1.2;ctx.stroke();
-  ctx.strokeStyle="rgba(255,255,255,.30)";ctx.lineWidth=8;ctx.lineCap="round";
+  ctx.fillStyle="rgba(5,3,20,.72)";roundRect(6,panelY,W-12,panelH,12);ctx.fill();
+  ctx.strokeStyle="rgba(0,229,255,.4)";ctx.lineWidth=1.1;ctx.stroke();
+  ctx.strokeStyle="rgba(255,255,255,.30)";ctx.lineWidth=mobile?4:6;ctx.lineCap="round";
   ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
   const frac=clamp(distance/ROUTE_M,0,1);
   const g=ctx.createLinearGradient(x0,0,x1,0);
   g.addColorStop(0,"#00e5ff");g.addColorStop(0.5,"#a855f7");g.addColorStop(1,"#ffd54a");
   ctx.strokeStyle=g;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x0+(x1-x0)*frac,y);ctx.stroke();
   ctx.textBaseline="middle";
-  const fs=clamp(W*0.027,9.5,13.5);
+  const fs=mobile?9:clamp(W*0.018,8,10);
   PLACES.forEach((pl,i)=>{
     const x=x0+(x1-x0)*(pl.at/ROUTE_M);
     const done=distance>=pl.at,isCur=pl===cur,isNxt=pl===nxt;
     const isStation=pl.type==="station"||pl.type==="bridge";
-    const r=isCur?12:isStation?9.5:6;
+    const r=isCur?(mobile?6.5:8):isStation?(mobile?5.5:7):(mobile?3.5:4.5);
     if(isNxt){ctx.fillStyle="rgba(0,229,255,"+(0.35+0.3*Math.sin(performance.now()/220))+")";
-      ctx.beginPath();ctx.arc(x,y,r+5,0,6.29);ctx.fill();}
+      ctx.beginPath();ctx.arc(x,y,r+4,0,6.29);ctx.fill();}
     ctx.fillStyle=isCur?"#ffd54a":done?"#f59e0b":"#1e293b";
-    ctx.shadowColor=isCur?"#ffd54a":"transparent";ctx.shadowBlur=sb(isCur?14:0);
+    ctx.shadowColor=isCur?"#ffd54a":"transparent";ctx.shadowBlur=sb(isCur?10:0);
     ctx.beginPath();ctx.arc(x,y,r,0,6.29);ctx.fill();
     ctx.shadowBlur=sb(0);ctx.strokeStyle=isCur?"#fff":isNxt?"#00e5ff":"rgba(255,255,255,.75)";
-    ctx.lineWidth=isCur?2.4:1.4;ctx.stroke();
-    if(isStation){ctx.fillStyle="#fff";ctx.font=(r+2)+"px sans-serif";ctx.textAlign="center";
+    ctx.lineWidth=isCur?2:1.2;ctx.stroke();
+    if(isStation){ctx.fillStyle="#fff";ctx.font=(r+1)+"px sans-serif";ctx.textAlign="center";
       ctx.fillText(pl.icon,x,y+0.5);}
-    // compact staggered labels: above / below / lower-below
-    const row=i%3,ly=row===0?y-24:row===1?y+22:y+42;
-    ctx.font=(isCur?"900 ":"800 ")+(isCur?fs+1.5:fs)+"px sans-serif";
+    // labels: phones -> current (above) + next (below) only, never overlapping;
+    // wider screens -> all names, small, staggered
+    if(mobile&&!isCur&&!isNxt)return;
+    const ly=mobile?(isCur?y-14:y+13):(i%3===0?y-15:i%3===1?y+14:y+26);
+    ctx.font=(isCur?"900 ":"800 ")+(isCur?fs+1:fs)+"px sans-serif";
     const tw=ctx.measureText(pl.name).width;
-    const lx=clamp(x,14+tw/2,W-14-tw/2);
-    if(isCur){ctx.fillStyle="rgba(120,53,15,.92)";roundRect(lx-tw/2-6,ly-10,tw+12,20,10);ctx.fill();
-      ctx.strokeStyle="#ffd54a";ctx.lineWidth=1.2;ctx.stroke();}
+    const lx=clamp(x,10+tw/2,W-10-tw/2);
+    if(isCur){ctx.fillStyle="rgba(120,53,15,.92)";roundRect(lx-tw/2-4,ly-7,tw+8,14,7);ctx.fill();
+      ctx.strokeStyle="#ffd54a";ctx.lineWidth=1;ctx.stroke();}
     ctx.fillStyle=isCur?"#ffd54a":isNxt?"#7dd3fc":done?"#fcd34d":"#cbd5e1";
     ctx.textAlign="center";
     ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=sb(3);
     ctx.fillText(pl.name,lx,ly);
     ctx.shadowBlur=sb(0);
   });
-  // petrol pump markers on the map
+  // petrol pump markers on the map (small, above the line)
   PUMPS.forEach(pm=>{
-    const x=x0+(x1-x0)*(pm.at/ROUTE_M);
-    ctx.fillStyle="#451a03";ctx.beginPath();ctx.arc(x,y-38,12,0,6.29);ctx.fill();
-    ctx.strokeStyle="#f59e0b";ctx.lineWidth=2.2;ctx.stroke();
-    ctx.font="14px sans-serif";ctx.textAlign="center";ctx.fillText("⛽",x,y-37);
+    const x=x0+(x1-x0)*(pm.at/ROUTE_M),pr=mobile?6:8;
+    ctx.fillStyle="#451a03";ctx.beginPath();ctx.arc(x,y-(mobile?12:17),pr,0,6.29);ctx.fill();
+    ctx.strokeStyle="#f59e0b";ctx.lineWidth=1.6;ctx.stroke();
+    ctx.font=(mobile?7:9)+"px sans-serif";ctx.textAlign="center";ctx.fillText("⛽",x,y-(mobile?11:16));
   });
   // player dot
-  ctx.fillStyle="#ff00c8";ctx.shadowColor="#ff00c8";ctx.shadowBlur=sb(12);
-  ctx.beginPath();ctx.arc(x0+(x1-x0)*frac,y,7.5,0,6.29);ctx.fill();
-  ctx.shadowBlur=sb(0);ctx.font="900 17px sans-serif";ctx.textAlign="center";
-  ctx.fillText("🚐",x0+(x1-x0)*frac,y-17);
+  ctx.fillStyle="#ff00c8";ctx.shadowColor="#ff00c8";ctx.shadowBlur=sb(9);
+  ctx.beginPath();ctx.arc(x0+(x1-x0)*frac,y,mobile?4:5,0,6.29);ctx.fill();
+  ctx.shadowBlur=sb(0);ctx.font="900 "+(mobile?10:12)+"px sans-serif";ctx.textAlign="center";
+  ctx.fillText("🚐",x0+(x1-x0)*frac,y-(mobile?10:13));
   ctx.restore();
 }
 function drawBanner(){
+  const mobile=W<620,topY=mobile?72:96;
   if(placeToastTimer>0&&placeToast){
     ctx.save();ctx.globalAlpha=clamp(placeToastTimer,0,1);
-    ctx.font="900 "+Math.max(13,Math.round(W*0.038))+"px sans-serif";
-    const tw2=ctx.measureText(placeToast).width+36;
-    ctx.fillStyle="rgba(5,46,22,.88)";roundRect((W-tw2)/2,172,tw2,36,18);ctx.fill();
-    ctx.strokeStyle="#4ade80";ctx.lineWidth=1.6;ctx.stroke();
+    let tfs=clamp(Math.round(W*0.026),9,11);
+    ctx.font="900 "+tfs+"px sans-serif";
+    while(ctx.measureText(placeToast).width>W-34&&tfs>8){tfs--;ctx.font="900 "+tfs+"px sans-serif";}
+    const tw2=ctx.measureText(placeToast).width+18;
+    ctx.fillStyle="rgba(5,46,22,.88)";roundRect((W-tw2)/2,topY,tw2,21,11);ctx.fill();
+    ctx.strokeStyle="#4ade80";ctx.lineWidth=1.2;ctx.stroke();
     ctx.fillStyle="#dcfce7";ctx.textAlign="center";ctx.textBaseline="middle";
-    ctx.fillText(placeToast,W/2,191);ctx.restore();
+    ctx.fillText(placeToast,W/2,topY+11);ctx.restore();
   }
   if(bannerTimer<=0||!bannerText)return;
   ctx.save();
   const a=clamp(bannerTimer,0,1);
   ctx.globalAlpha=a;
-  let bfs=Math.max(15,Math.round(W*0.05));
+  let bfs=clamp(Math.round(W*0.032),11,14);
   ctx.font="900 "+bfs+"px sans-serif";
-  while(ctx.measureText(bannerText).width>W-56&&bfs>11){bfs--;ctx.font="900 "+bfs+"px sans-serif";}
-  const tw=ctx.measureText(bannerText).width+44;
-  const bx=(W-tw)/2,by=216;
-  ctx.shadowColor="rgba(255,213,74,.8)";ctx.shadowBlur=sb(20);
+  while(ctx.measureText(bannerText).width>W-36&&bfs>9){bfs--;ctx.font="900 "+bfs+"px sans-serif";}
+  const tw=ctx.measureText(bannerText).width+22;
+  const bx=(W-tw)/2,by=topY+25,bh=mobile?26:32;
+  ctx.shadowColor="rgba(255,213,74,.8)";ctx.shadowBlur=sb(14);
   const g=ctx.createLinearGradient(bx,by,bx+tw,by);
   g.addColorStop(0,"#065f46");g.addColorStop(1,"#0c4a6e");
-  ctx.fillStyle=g;roundRect(bx,by,tw,48,16);ctx.fill();
-  ctx.shadowBlur=sb(0);ctx.strokeStyle="#ffd54a";ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle=g;roundRect(bx,by,tw,bh,13);ctx.fill();
+  ctx.shadowBlur=sb(0);ctx.strokeStyle="#ffd54a";ctx.lineWidth=1.6;ctx.stroke();
   ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.fillText(bannerText,W/2,by+25);
+  ctx.fillText(bannerText,W/2,by+bh/2+1);
   ctx.restore();
 }
 
@@ -3544,7 +3566,7 @@ function updateTiltIndicator(){
 function syncTiltButtons(){
   const on=tiltSteer.enabled;
   const hud=el("btnTilt"),startBtn=el("btnTiltStart");
-  if(hud){hud.textContent=on?"📱 টিল্ট: চালু ✓ (বন্ধ করতে চাপ দাও)":"📱 টিল্ট চালু করো";
+  if(hud){hud.textContent=on?"📱 টিল্ট ✓":"📱 টিল্ট";
     hud.classList.toggle("on",on);hud.setAttribute("aria-pressed",on?"true":"false");}
   if(startBtn){startBtn.textContent=on?"📱 টিল্ট স্টিয়ারিং: চালু ✓":"📱 টিল্ট: START চাপলেই অটো চালু হবে";
     startBtn.classList.toggle("on",on);startBtn.setAttribute("aria-pressed",on?"true":"false");}

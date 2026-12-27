@@ -159,24 +159,75 @@
     #autoBadge{top:72px;left:5px}
     #tiltBadge{top:72px}
   }
-  @media (orientation:landscape) and (max-height:540px){
-    #hud{flex-wrap:nowrap;padding:4px 6px;font-size:13px;gap:4px}
-    #hud .box{padding:3px 8px}#hud .wide{display:none}#credit{display:none}
-    #stage{border-radius:10px}
-    .overlay{padding:10px 18px;gap:7px}
-    h1{font-size:clamp(26px,7vh,40px)!important}
-    .sub{font-size:15px}.how{font-size:12.5px;line-height:1.45}
-    .hand-hint{font-size:17px}
-    .bigbtn{font-size:18px;padding:10px 34px}
-    .tbtn{width:74px;height:74px;font-size:34px}
-    #btnAccel{width:150px;height:56px;font-size:16px}
-    #btnBrake{width:122px;height:52px;font-size:15px}
-    #btnPauseTouch{height:36px}
-    #btnHorn{width:82px;height:82px;font-size:30px}
+  /* ===== Landscape phone play (844x390, 932x430, 740x360 ...) =====
+     Stage takes the whole screen; HUD floats as one slim bar on top,
+     thumbs get compact controls in the bottom corners, road stays clear. */
+  .landscapebtn{background:linear-gradient(92deg,#0ea5e9,#059669 60%,#16a34a);
+    box-shadow:0 10px 34px rgba(14,165,233,.5),inset 0 2px 0 rgba(255,255,255,.45);
+    font-size:clamp(16px,4.4vw,20px);padding:13px 30px}
+  @media (orientation:landscape) and (max-height:600px){
+    #wrap{padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+    #stage{border-radius:0;box-shadow:none}
+    #credit{display:none}
+    /* slim floating HUD bar — no height stolen from the road */
+    #hud{position:absolute;top:max(2px,env(safe-area-inset-top));
+      left:calc(4px + env(safe-area-inset-left));right:calc(4px + env(safe-area-inset-right));
+      z-index:8;flex-wrap:nowrap;justify-content:center;gap:3px;padding:0;
+      font-size:10px;pointer-events:none}
+    #hud .box,#hud button,#volWrap{pointer-events:auto;background:rgba(8,6,32,.62);
+      backdrop-filter:blur(3px);border-radius:7px;padding:2px 6px;white-space:nowrap}
+    #hud button{font-size:10px}
+    #hud .wide,#volSlider{display:none}
+    #volWrap{padding:1px 4px}
+    #fuelBar{width:30px;height:7px}
+    #autoBadge{top:34px;left:6px;font-size:8px;padding:1px 5px}
+    #tiltBadge{top:34px;left:auto;right:calc(4px + env(safe-area-inset-right));
+      transform:none;width:min(150px,32vw);padding:2px 7px 4px;border-radius:14px}
+    #tiltLabel{font-size:10px}
+    /* thumb controls: corners, compact, never over the van/road centre */
+    #touch{padding:0 calc(10px + env(safe-area-inset-right))
+      calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+    .tbtn{width:64px;height:64px;font-size:30px;background:rgba(10,20,50,.34)}
+    /* horn+pause join the left thumb cluster so the van centre stays clear */
+    #touchMid{position:absolute;left:calc(84px + env(safe-area-inset-left));
+      bottom:calc(8px + env(safe-area-inset-bottom));gap:5px}
+    #btnHorn{width:64px;height:64px;font-size:26px}
+    #btnHorn small{font-size:12px}
+    #btnPauseTouch{width:46px;height:32px;font-size:14px}
+    #touchRight{gap:6px}
+    #pedalRow{gap:6px}
+    #btnAccel{width:124px;height:48px;font-size:15px;border-radius:16px}
+    #btnBrake{width:100px;height:46px;font-size:14px;border-radius:16px}
+    #btnFuel{left:auto;right:calc(146px + env(safe-area-inset-right));
+      bottom:calc(14px + env(safe-area-inset-bottom));transform:none;animation:none;
+      width:72px;height:72px;padding:8px}
+    /* menus fit the short screen; START stays reachable while scrolling */
+    .overlay{padding:8px 18px;gap:6px}
+    h1{font-size:clamp(24px,8vh,36px)!important}
+    .sub{font-size:14px}.how{font-size:11.5px;line-height:1.4}
+    .hand-hint{font-size:15px}
+    .bigbtn{font-size:16px;padding:9px 30px;margin-top:2px}
+    .van-art{width:min(300px,42vw)}
+    .level-picker{padding:8px 10px 9px}
+    .level-title{font-size:16px;margin-bottom:6px}
+    .level-btn{padding:7px 5px}
+    .level-btn .level-name{font-size:16px}
+    .level-btn .level-desc{font-size:10.5px}
+    .score-line{font-size:16px}.best-line{font-size:14px}
+    #btnStart,#btnRestart,#btnWinRestart{position:sticky;bottom:6px;z-index:3;
+      box-shadow:0 10px 34px rgba(255,0,200,.65),0 0 0 3px rgba(255,255,255,.35)}
+    #mapScreen{padding:6px}
+    #mapPanel{padding:8px;gap:5px;border-radius:16px}
+    #mapTitle{font-size:18px}#mapInfo{font-size:13px}
+    #mapLegend{font-size:11px}
+    #btnCloseMap{padding:8px 30px;font-size:15px}
+  }
+  @media (orientation:landscape) and (max-height:600px) and (max-width:760px){
+    #levelBox,#volWrap{display:none} /* slim HUD still fits small landscape phones */
   }
 
   .van-art{width:min(540px,94vw);height:auto;filter:drop-shadow(0 14px 28px rgba(0,0,0,.55))}
-  @media (orientation:landscape) and (max-height:540px){.van-art{width:min(380px,70vw)}}
+  @media (orientation:landscape) and (max-height:600px){.van-art{width:min(300px,42vw)}}
   #credit{padding:1px 0 0;text-align:center;font-size:9px;color:#818cf8}
   #credit a{color:#22d3ee;text-decoration:none;font-weight:700}
 </style>
@@ -270,7 +321,7 @@
           </g><circle cx="426" cy="198" r="6" fill="#d1d5db"/>
         </g>
       </svg>
-      <div class="how">🚐⚡ তোমার গাড়ির নাম: <b style="color:#ffd54a">সাগরের টেসলা</b> — সাদা TESLA ভ্যান (ছবির মতো, SAGOR প্লেটসহ) — জানালায় যাত্রীরা দেখা যাবে!<br>🎥 ক্যামেরা গাড়ির <b style="color:#7dd3fc">পেছনে</b> — আসল রেসিং গেমের মতো!<br>🚉 স্টেশন: <b style="color:#ffd54a">বেখৈরহাটি ➜ মদনপুর ➜ নেত্রকোনা ব্রিজ</b><br>🗺️ রুটের জায়গা: <b style="color:#a7f3d0">বেখৈরহাটি ➜ নন্দীপুর ➜ বেইন্না বাজার ➜ তালতলা ➜ মদনপুর ➜ বাইড়া উড়া বাজার ➜ ফচিকা বাজার ➜ আবহাওয়া অফিস ➜ মদন বাসস্ট্যান্ড ➜ আবু আব্বাস কলেজ ➜ কুরপাড় ➜ নেত্রকোনা পুলিশ লাইন ➜ কালাহাটি মোড় ➜ নেত্রকোনা ব্রিজ</b><br>🧑‍🤝‍🧑 প্রতি স্টেশন থেকে <b style="color:#a7f3d0">৩ জন করে যাত্রী</b> উঠবে — মোট ৯ জন!<br>🌾 বেখৈরহাটি ➜ মদনপুর <b style="color:#a7f3d0">সরু গ্রামের রাস্তা</b> — দুই পাশে কলা গাছ আর তালগাছ, মাঝখানে সাদা দাগ, 🏙️ মদনপুর ➜ নেত্রকোনা <b style="color:#7dd3fc">শহরের রাস্তা</b><br>🚌 <b style="color:#a7f3d0">মদন বাসস্ট্যান্ডে</b> ভিড় — পার্ক করা বাস, CNG, রিকশা, টিনের দোকান আর মাথার ওপর তারের জট, সাবধানে চালাও!<br>🚙 রাস্তায় <b style="color:#7dd3fc">অন্য গাড়িও চলবে</b> — বাস, ট্রাক, মাইক্রোবাস, সিএনজি আর নানা রঙের গাড়ি!<br>⬅️ বাম লেনে উল্টো দিকের গাড়ি, মাঝখানে ডিভাইডার — নিজের লেনে ওভারটেক করো!<br>ট্রাফিক এড়িয়ে চলো, কয়েন সংগ্রহ করো!<br>❤️❤️❤️ <b style="color:#fda4af">৩ বার সুযোগ</b> — ধাক্কা লাগলে ১টা করে কমবে, ৩ বার ধাক্কা লাগলেই খেলা শেষ!<br>Dodge traffic • Collect coins • Go faster!<br><br><span class="hand-hint"><span class="hand">👆</span> আঙুল টেনে গাড়ি চালাও<br>স্ক্রিনে আঙুল বামে-ডানে টানলেই গাড়ি যাবে</span><br>⚡ গাড়ি নিজে নিজে চলবে — শুধু বাম-ডান করলেই হবে!<br>🟢 <b style="color:#4ade80">⚡ গতি বাড়াও</b> বাটন চেপে ধরে রাখলে গাড়ি জোরে ছুটবে<br>🔴 <b style="color:#f87171">🛑 ব্রেক</b> বাটন চেপে ধরে রাখলে গাড়ি ধীরে হবে / থামবে<br>⛽ উপরে <b style="color:#fde047">তেলের গেজ</b> দেখো — গতি বাড়ালে তেল তাড়াতাড়ি শেষ হবে!<br>⛽ রাস্তার পাশে <b style="color:#fde047">পেট্রোল পাম্প</b> এলে লাল <b>তেলের কন্টিনারের ছবিতে</b> চাপ দাও (কম্পিউটারে F) — খরচ ৩ কয়েন<br>⚠️ তেল শেষ হলে গাড়ি থেমে যাবে, তাই পাম্পে তেল ভরে নিও!<br>◀ ▶ বড় বাটন চেপেও চালাতে পারো<br>📱 <b style="color:#6ee7b7">টিল্ট স্টিয়ারিং অটো:</b> <b>START চাপলেই নিজে নিজে চালু হবে</b> — অনুমতি চাইলে <b>Allow</b> দাও, ফোনটা সোজা ধরে রাখো, তারপর বামে-ডানে <b>কাত করলেই টেসলা সরে যাবে</b>. উপরে বড় সবুজ ইন্ডিকেটরে দেখা যাবে। বন্ধ করতে উপরের 📱 টিল্ট বাটনে চাপ দাও<br>⌨️ কম্পিউটারে: ← → বাম-ডান, <b>↑ / W = গতি বাড়াও</b>, <b>↓ / S = ব্রেক</b>, 🖱️ মাউস টেনেও চালানো যাবে<br>⛶ ফুলস্ক্রিন বাটনে পুরো স্ক্রিনে খেলো<br>📯 <b style="color:#fde047">হর্ন</b> বাটনে চাপ দাও (কম্পিউটারে H) — সামনের গাড়ি সরে যাবে!<br>🗺️ উপরের <b style="color:#6ee7b7">ম্যাপ</b> বাটনে পুরো রুটের বড় ম্যাপ দেখো (কম্পিউটারে M)<br>⏸️ Pause: P অথবা Space</div>
+      <div class="how">🚐⚡ তোমার গাড়ির নাম: <b style="color:#ffd54a">সাগরের টেসলা</b> — সাদা TESLA ভ্যান (ছবির মতো, SAGOR প্লেটসহ) — জানালায় যাত্রীরা দেখা যাবে!<br>🎥 ক্যামেরা গাড়ির <b style="color:#7dd3fc">পেছনে</b> — আসল রেসিং গেমের মতো!<br>🚉 স্টেশন: <b style="color:#ffd54a">বেখৈরহাটি ➜ মদনপুর ➜ নেত্রকোনা ব্রিজ</b><br>🗺️ রুটের জায়গা: <b style="color:#a7f3d0">বেখৈরহাটি ➜ নন্দীপুর ➜ বেইন্না বাজার ➜ তালতলা ➜ মদনপুর ➜ বাইড়া উড়া বাজার ➜ ফচিকা বাজার ➜ আবহাওয়া অফিস ➜ মদন বাসস্ট্যান্ড ➜ আবু আব্বাস কলেজ ➜ কুরপাড় ➜ নেত্রকোনা পুলিশ লাইন ➜ কালাহাটি মোড় ➜ নেত্রকোনা ব্রিজ</b><br>🧑‍🤝‍🧑 প্রতি স্টেশন থেকে <b style="color:#a7f3d0">৩ জন করে যাত্রী</b> উঠবে — মোট ৯ জন!<br>🌾 বেখৈরহাটি ➜ মদনপুর <b style="color:#a7f3d0">সরু গ্রামের রাস্তা</b> — দুই পাশে কলা গাছ আর তালগাছ, মাঝখানে সাদা দাগ, 🏙️ মদনপুর ➜ নেত্রকোনা <b style="color:#7dd3fc">শহরের রাস্তা</b><br>🚌 <b style="color:#a7f3d0">মদন বাসস্ট্যান্ডে</b> ভিড় — পার্ক করা বাস, CNG, রিকশা, টিনের দোকান আর মাথার ওপর তারের জট, সাবধানে চালাও!<br>🚙 রাস্তায় <b style="color:#7dd3fc">অন্য গাড়িও চলবে</b> — বাস, ট্রাক, মাইক্রোবাস, সিএনজি আর নানা রঙের গাড়ি!<br>⬅️ বাম লেনে উল্টো দিকের গাড়ি, মাঝখানে ডিভাইডার — নিজের লেনে ওভারটেক করো!<br>ট্রাফিক এড়িয়ে চলো, কয়েন সংগ্রহ করো!<br>❤️❤️❤️ <b style="color:#fda4af">৩ বার সুযোগ</b> — ধাক্কা লাগলে ১টা করে কমবে, ৩ বার ধাক্কা লাগলেই খেলা শেষ!<br>Dodge traffic • Collect coins • Go faster!<br><br><span class="hand-hint"><span class="hand">👆</span> আঙুল টেনে গাড়ি চালাও<br>স্ক্রিনে আঙুল বামে-ডানে টানলেই গাড়ি যাবে</span><br>⚡ গাড়ি নিজে নিজে চলবে — শুধু বাম-ডান করলেই হবে!<br>🟢 <b style="color:#4ade80">⚡ গতি বাড়াও</b> বাটন চেপে ধরে রাখলে গাড়ি জোরে ছুটবে<br>🔴 <b style="color:#f87171">🛑 ব্রেক</b> বাটন চেপে ধরে রাখলে গাড়ি ধীরে হবে / থামবে<br>⛽ উপরে <b style="color:#fde047">তেলের গেজ</b> দেখো — গতি বাড়ালে তেল তাড়াতাড়ি শেষ হবে!<br>⛽ রাস্তার পাশে <b style="color:#fde047">পেট্রোল পাম্প</b> এলে লাল <b>তেলের কন্টিনারের ছবিতে</b> চাপ দাও (কম্পিউটারে F) — খরচ ৩ কয়েন<br>⚠️ তেল শেষ হলে গাড়ি থেমে যাবে, তাই পাম্পে তেল ভরে নিও!<br>◀ ▶ বড় বাটন চেপেও চালাতে পারো<br>📱 <b style="color:#6ee7b7">টিল্ট স্টিয়ারিং অটো:</b> <b>START চাপলেই নিজে নিজে চালু হবে</b> — অনুমতি চাইলে <b>Allow</b> দাও, ফোনটা সোজা ধরে রাখো, তারপর বামে-ডানে <b>কাত করলেই টেসলা সরে যাবে</b>. উপরে বড় সবুজ ইন্ডিকেটরে দেখা যাবে। বন্ধ করতে উপরের 📱 টিল্ট বাটনে চাপ দাও<br>⌨️ কম্পিউটারে: ← → বাম-ডান, <b>↑ / W = গতি বাড়াও</b>, <b>↓ / S = ব্রেক</b>, 🖱️ মাউস টেনেও চালানো যাবে<br>↔️ <b style="color:#6ee7b7">ল্যান্ডস্কেপে খেলো:</b> ফোন ঘুরিয়ে আড়াআড়ি ধরো — START চাপলেই ফুলস্ক্রিন হবে, দুই বুড়ো আঙুলে কন্ট্রোল, ফোন কাত করলেও টেসলা নড়বে<br>⛶ ফুলস্ক্রিন বাটনে পুরো স্ক্রিনে খেলো<br>📯 <b style="color:#fde047">হর্ন</b> বাটনে চাপ দাও (কম্পিউটারে H) — সামনের গাড়ি সরে যাবে!<br>🗺️ উপরের <b style="color:#6ee7b7">ম্যাপ</b> বাটনে পুরো রুটের বড় ম্যাপ দেখো (কম্পিউটারে M)<br>⏸️ Pause: P অথবা Space</div>
       <div class="level-picker" role="group" aria-label="খেলার স্তর বেছে নাও">
         <div class="level-title">🎚️ খেলার স্তর বেছে নাও</div>
         <div class="level-options">
@@ -293,6 +344,7 @@
       <div class="dl-row">
         <button class="bigbtn tiltbtn" id="btnTiltStart" type="button" aria-pressed="false">📱 টিল্ট: START চাপলেই অটো চালু হবে</button>
         <button class="bigbtn installbtn" id="btnInstall">📱 ডাউনলোড / ইনস্টল করো</button>
+        <button class="bigbtn landscapebtn" id="btnLandscape" type="button">↔️ ল্যান্ডস্কেপ ফুলস্ক্রিন</button>
         <button class="bigbtn sharebtn" id="btnShare" type="button">📤 শেয়ার করো</button>
         <a class="bigbtn zipbtn" id="btnZip" href="https://github.com/sagor905426/sagor-racing-game/archive/refs/heads/main.zip" download>⬇️ অফলাইন ZIP ডাউনলোড</a>
       </div>
@@ -460,28 +512,39 @@ function resize(){
   gradCache.clear();
   layout();
 }
+const isLandscape=()=>W>H&&H<=600; // short landscape = phone held sideways
+function resizeSoon(){[0,60,250,600].forEach(ms=>setTimeout(resize,ms));}
 window.addEventListener("resize",resize);
-window.addEventListener("orientationchange",()=>setTimeout(resize,60));
-document.addEventListener("fullscreenchange",()=>setTimeout(resize,60));
+window.addEventListener("orientationchange",resizeSoon);
+document.addEventListener("fullscreenchange",resizeSoon);
+if(window.screen&&screen.orientation&&screen.orientation.addEventListener)
+  screen.orientation.addEventListener("change",resizeSoon);
 if(window.visualViewport)window.visualViewport.addEventListener("resize",resize);
 if(window.ResizeObserver)new ResizeObserver(()=>resize()).observe(stage);
 const LANES=4;
 let roadX=0,roadW=0,laneW=0,carW=0,carH=0;
 function layout(){
-  const oldRoadX=roadX,oldRoadW=roadW,oldH=H;
-  // Road scales with the screen: wide on PC, narrower in phone landscape
-  // (so the car stays a fair size), near full-width in phone portrait.
-  roadW=clamp(Math.min(W*0.84,H*0.78),240,600);
+  const oldRoadX=roadX,oldRoadW=roadW,oldH=H,oldPlayerY=player.y;
+  // Road scales with the screen: in phone landscape it uses the extra
+  // width (controls sit in the corners), near full-width in portrait.
+  roadW=isLandscape()?clamp(Math.min(W*0.62,H*1.28),240,560)
+                     :clamp(Math.min(W*0.84,H*0.78),240,600);
   if(roadW>W-16)roadW=Math.max(200,W-16);
   roadX=(W-roadW)/2;laneW=roadW/LANES;
   carW=laneW*0.62;carH=carW*1.95;
   player.y=H-carH-Math.max(14,H*0.03);
   if(oldRoadW>0&&player.x>0){
-    // keep player/traffic/coins in the same relative place after rotate/resize
+    // Rotation/resize NEVER resets the run: player, traffic and coins keep
+    // the same relative place (x across the road, y along it) afterwards.
     const remapX=x=>roadX+(x-oldRoadX)/oldRoadW*roadW;
+    const yScale=oldH>0?H/oldH:1;
+    const remapY=y=>player.y+(y-oldPlayerY)*yScale;
     player.x=remapX(player.x);
-    if(traffic)for(const t of traffic){t.x=remapX(t.x);t.w*=roadW/oldRoadW;t.h*=roadW/oldRoadW;}
-    if(coins)for(const c of coins)c.x=remapX(c.x);
+    if(traffic)for(const t of traffic){t.x=remapX(t.x);t.y=remapY(t.y);
+      t.w*=roadW/oldRoadW;t.h*=roadW/oldRoadW;}
+    if(coins)for(const c of coins){c.x=remapX(c.x);c.y=remapY(c.y);}
+    if(particles)for(const pt of particles){pt.x=remapX(pt.x);pt.y=remapY(pt.y);}
+    if(dust)for(const d of dust){d.x=remapX(d.x);d.y=remapY(d.y);}
     if(dragTargetX!==null)dragTargetX=remapX(dragTargetX);
   }
   player.x=clamp(player.x||laneCenter(2),roadX+laneW+carW/2+4,roadX+roadW-carW/2-4);
@@ -1969,11 +2032,11 @@ function drawGrade(){
 // road, traffic y along it, distance in metres). Only rendering changed:
 // every world point is projected through a horizon/vanishing point, so
 // things ahead are small near the horizon and grow as they approach.
-function camHorizon(){return Math.max(148,H*0.36);}
+function camHorizon(){return isLandscape()?H*0.30:Math.max(148,H*0.36);}
 // Screen Y of the player's ground plane. Raised from the bottom edge so
 // the Tesla sits in the circled spot ahead (centre ~62-68% of height);
 // everything at the player's depth (traffic, coins) projects here too.
-function camBottomY(){return H*0.74;}
+function camBottomY(){return H*(isLandscape()?0.78:0.74);}
 function roadFactor(){
   // how much wider the road is at the bottom of the screen vs logic width
   return clamp(Math.min(W*1.04,Math.max(roadW*1.55,W*0.74))/roadW,1,2.1)*(1+fovBoost*0.10);
@@ -2859,12 +2922,14 @@ function fuelGameOver(){
 function drawProgress(){
   // Compact mini-map: on phones only current + next place are labelled
   // (all 14 names overlapped); full names live in the big map (M).
-  const mobile=W<620;
-  const panelY=24,panelH=mobile?44:68;
-  const x0=mobile?16:26,x1=W-x0,y=panelY+(mobile?27:40);
+  const mobile=W<620||isLandscape();
+  const panelY=isLandscape()?32:24,panelH=mobile?(isLandscape()?34:44):68;
+  const panelX=isLandscape()?Math.min(150,W*0.18):6;
+  const x0=panelX+(mobile?10:20),x1=W-panelX-(mobile?10:20),
+        y=panelY+(isLandscape()?21:mobile?27:40);
   const cur=currentPlace(),nxt=nextPlace();
   ctx.save();
-  ctx.fillStyle="rgba(5,3,20,.72)";roundRect(6,panelY,W-12,panelH,12);ctx.fill();
+  ctx.fillStyle="rgba(5,3,20,.72)";roundRect(panelX,panelY,W-panelX*2,panelH,12);ctx.fill();
   ctx.strokeStyle="rgba(0,229,255,.4)";ctx.lineWidth=1.1;ctx.stroke();
   ctx.strokeStyle="rgba(255,255,255,.30)";ctx.lineWidth=mobile?4:6;ctx.lineCap="round";
   ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
@@ -2918,7 +2983,7 @@ function drawProgress(){
   ctx.restore();
 }
 function drawBanner(){
-  const mobile=W<620,topY=mobile?72:96;
+  const mobile=W<620||isLandscape(),topY=isLandscape()?70:mobile?72:96;
   if(placeToastTimer>0&&placeToast){
     ctx.save();ctx.globalAlpha=clamp(placeToastTimer,0,1);
     let tfs=clamp(Math.round(W*0.026),9,11);
@@ -3371,7 +3436,7 @@ function continueEndless(){
   initAudio();setEngine(true);
 }
 function start(){
-  initAudio();autoEnableTilt();reset();state="playing";
+  initAudio();autoEnableTilt();maybeAutoFullscreen();reset();state="playing";
   el("startScreen").classList.add("hidden");
   el("overScreen").classList.add("hidden");
   el("pauseScreen").classList.add("hidden");
@@ -3658,10 +3723,13 @@ function autoEnableTilt(){
 function toggleTilt(){initAudio();if(tiltSteer.enabled)disableTilt("📱 টিল্ট স্টিয়ারিং বন্ধ — আবার চালু করতে 📱 বাটনে চাপ দাও");else enableTilt();}
 el("btnTilt").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();toggleTilt();});
 el("btnTiltStart").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();toggleTilt();});
-window.addEventListener("orientationchange",()=>{
+function tiltRecalibrate(){
   if(tiltSteer.enabled){tiltSteer.neutral=null;tiltSteer.calib=[];tiltSteer.value=0;
     tiltSteer.status="calibrating";syncTiltButtons();}
-});
+}
+window.addEventListener("orientationchange",tiltRecalibrate);
+if(window.screen&&screen.orientation&&screen.orientation.addEventListener)
+  screen.orientation.addEventListener("change",tiltRecalibrate);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){tiltSteer.value=0;updateTiltIndicator();}});
 syncTiltButtons();
 window.SagorTilt={steer:tiltSteer,normalize:tiltNormalize,axis:tiltAxis,
@@ -3693,15 +3761,38 @@ stage.addEventListener("pointermove",e=>{
   stage.addEventListener(ev,e=>{
     if(e.pointerId===dragPointerId){dragPointerId=null;dragTargetX=null;}
   }));
-// Fullscreen (PC + mobile); falls back silently where unsupported (e.g. iPhone Safari)
-el("btnFullscreen").addEventListener("click",async()=>{
+// Fullscreen + landscape lock (PC + mobile); falls back silently where
+// unsupported (e.g. iPhone Safari — there, rotating the phone still works).
+async function enterFullscreenLandscape(lockLandscape){
   try{
-    if(document.fullscreenElement)await document.exitFullscreen();
-    else await document.documentElement.requestFullscreen({navigationUI:"hide"});
-  }catch(e){
-    try{await document.documentElement.requestFullscreen();}catch(_){}
+    if(!document.fullscreenElement){
+      try{await document.documentElement.requestFullscreen({navigationUI:"hide"});}
+      catch(_){await document.documentElement.requestFullscreen();}
+    }
+  }catch(_){/* fullscreen unavailable: game still fills the browser */}
+  if(lockLandscape&&window.screen&&screen.orientation&&screen.orientation.lock){
+    try{await screen.orientation.lock("landscape");}catch(_){/* needs fullscreen / unsupported */}
   }
-  setTimeout(resize,80);
+  resizeSoon();
+}
+function maybeAutoFullscreen(){
+  // START tap while the phone is already sideways -> go fullscreen by
+  // itself, so no browser bars eat the short landscape height.
+  const coarse=window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
+  if(coarse&&window.innerWidth>window.innerHeight&&!document.fullscreenElement)
+    enterFullscreenLandscape(true);
+}
+el("btnFullscreen").addEventListener("click",async()=>{
+  if(document.fullscreenElement){
+    try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(_){}
+    try{await document.exitFullscreen();}catch(_){}
+    resizeSoon();
+  }else enterFullscreenLandscape(window.innerWidth>window.innerHeight);
+});
+el("btnLandscape").addEventListener("click",e=>{
+  e.preventDefault();initAudio();
+  enterFullscreenLandscape(true);
+  showBanner("↔️ ল্যান্ডস্কেপ মোড — ফোন আড়াআড়ি ধরো!");
 });
 document.addEventListener("fullscreenchange",()=>{
   el("btnFullscreen").textContent=document.fullscreenElement?"🗗":"⛶";

@@ -95,13 +95,23 @@
     box-shadow:0 0 16px rgba(74,222,128,.75)}
   .tiltbtn{background:linear-gradient(92deg,#4f46e5,#0891b2 60%,#059669);box-shadow:0 10px 34px rgba(79,70,229,.5),inset 0 2px 0 rgba(255,255,255,.45);font-size:clamp(16px,4.4vw,20px);padding:13px 28px}
   .tiltbtn.on{background:linear-gradient(92deg,#16a34a,#059669 60%,#0ea5e9);box-shadow:0 0 26px rgba(74,222,128,.8)}
-  #tiltBadge{position:absolute;top:10px;right:10px;z-index:4;display:none;align-items:center;gap:6px;
-    background:rgba(6,40,28,.62);border:1px solid rgba(110,255,190,.65);border-radius:999px;
-    padding:5px 12px;font-size:13px;font-weight:800;pointer-events:none}
+  #tiltBadge{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:6;display:none;
+    flex-direction:column;align-items:center;gap:5px;width:min(320px,76vw);
+    background:rgba(6,40,28,.82);border:2px solid rgba(110,255,190,.9);border-radius:20px;
+    padding:8px 14px 10px;font-weight:900;pointer-events:none;
+    box-shadow:0 8px 28px rgba(0,0,0,.5),0 0 22px rgba(74,222,128,.55)}
   #tiltBadge.show{display:flex}
-  #tiltTrack{position:relative;width:64px;height:8px;border-radius:999px;background:rgba(255,255,255,.22)}
-  #tiltDot{position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;
-    background:#4ade80;box-shadow:0 0 10px rgba(74,222,128,.95);transform:translate(-50%,-50%)}
+  #tiltBadge.warn{background:rgba(69,26,3,.88);border-color:#fbbf24;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+  #tiltLabel{font-size:clamp(15px,4.2vw,19px);line-height:1.25;color:#ecfdf5;text-align:center}
+  .tilt-row{display:flex;align-items:center;gap:8px;width:100%}
+  #tiltArrowL,#tiltArrowR{font-size:26px;line-height:1;color:#86efac;opacity:.35;transition:opacity .12s,transform .12s}
+  #tiltPhone{display:inline-block;font-size:22px;line-height:1;transition:transform .12s}
+  #tiltTrack{position:relative;flex:1;height:14px;border-radius:999px;background:rgba(255,255,255,.25);
+    border:1px solid rgba(255,255,255,.5)}
+  #tiltTrack:before{content:"";position:absolute;left:50%;top:-3px;width:2px;height:18px;background:rgba(255,255,255,.8)}
+  #tiltDot{position:absolute;left:50%;top:50%;width:26px;height:26px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#bbf7d0,#22c55e 65%,#15803d);
+    border:2px solid #ecfdf5;box-shadow:0 0 16px rgba(74,222,128,1);transform:translate(-50%,-50%)}
   #btnMap{font-size:17px!important;padding:7px 14px!important;background:linear-gradient(180deg,rgba(5,80,50,.9),rgba(6,78,59,.9))!important;
     border-color:rgba(110,255,190,.8)!important}
   #mapScreen{z-index:9;background:linear-gradient(180deg,rgba(3,20,14,.72),rgba(5,3,20,.92));padding:12px;gap:8px;justify-content:flex-start}
@@ -171,7 +181,7 @@
     <div class="box" id="speedBox">🚗 <span id="speed">0</span> km/h</div>
     <div class="box" id="fuelBox" aria-label="তেল">⛽ <span id="fuelBar"><span id="fuelFill" style="display:block"></span></span> <span id="fuelPct">100%</span></div>
     <div class="box wide">🚐 সাগরের টেসলা</div>
-    <button id="btnTilt" title="ফোন কাত করে স্টিয়ারিং / Tilt steering" aria-label="টিল্ট স্টিয়ারিং চালু বা বন্ধ করো" aria-pressed="false">📱 টিল্ট: বন্ধ</button>
+    <button id="btnTilt" title="ফোন কাত করে স্টিয়ারিং / Tilt steering" aria-label="টিল্ট স্টিয়ারিং চালু বা বন্ধ করো" aria-pressed="false">📱 টিল্ট চালু করো</button>
     <button id="btnMap" title="বড় ম্যাপ / Map (M)" aria-label="বড় ম্যাপ খোলো">🗺️ ম্যাপ</button>
     <span id="volWrap"><button id="btnSound" title="শব্দ চালু/বন্ধ" aria-label="শব্দ চালু/বন্ধ">🔊</button><input id="volSlider" type="range" min="0" max="100" value="90" title="শব্দের ভলিউম" aria-label="শব্দের ভলিউম"></span>
     <button id="btnFullscreen" title="Fullscreen / ফুলস্ক্রিন" aria-label="Fullscreen">⛶</button>
@@ -179,7 +189,7 @@
   <div id="stage">
     <canvas id="game"></canvas>
     <div id="autoBadge">⚡ অটো চলবে</div>
-    <div id="tiltBadge" aria-hidden="true">📱 ◀<span id="tiltTrack"><span id="tiltDot"></span></span>▶</div>
+    <div id="tiltBadge" aria-hidden="true"><div id="tiltLabel"><span id="tiltPhone">📱</span> <span id="tiltLabelText">ফোন বামে-ডানে কাত করো</span></div><div class="tilt-row"><span id="tiltArrowL">◀</span><span id="tiltTrack"><span id="tiltDot"></span></span><span id="tiltArrowR">▶</span></div></div>
     <div class="overlay" id="startScreen">
       <h1>সাগরের টেসলা</h1>
       <div class="sub" style="margin-top:-6px"><span style="color:#7dd3fc;font-weight:900;letter-spacing:2px">SAGOR RACING</span></div>
@@ -249,7 +259,7 @@
           </g><circle cx="426" cy="198" r="6" fill="#d1d5db"/>
         </g>
       </svg>
-      <div class="how">🚐⚡ তোমার গাড়ির নাম: <b style="color:#ffd54a">সাগরের টেসলা</b> — সাদা TESLA ভ্যান (ছবির মতো, SAGOR প্লেটসহ) — জানালায় যাত্রীরা দেখা যাবে!<br>🎥 ক্যামেরা গাড়ির <b style="color:#7dd3fc">পেছনে</b> — আসল রেসিং গেমের মতো!<br>🚉 স্টেশন: <b style="color:#ffd54a">বেখৈরহাটি ➜ মদনপুর ➜ নেত্রকোনা ব্রিজ</b><br>🗺️ রুটের জায়গা: <b style="color:#a7f3d0">বেখৈরহাটি ➜ নন্দীপুর ➜ বেইন্না বাজার ➜ তালতলা ➜ মদনপুর ➜ বাইড়া উড়া বাজার ➜ ফচিকা বাজার ➜ আবহাওয়া অফিস ➜ মদন বাসস্ট্যান্ড ➜ আবু আব্বাস কলেজ ➜ কুরপাড় ➜ নেত্রকোনা পুলিশ লাইন ➜ কালাহাটি মোড় ➜ নেত্রকোনা ব্রিজ</b><br>🧑‍🤝‍🧑 প্রতি স্টেশন থেকে <b style="color:#a7f3d0">৩ জন করে যাত্রী</b> উঠবে — মোট ৯ জন!<br>🌾 বেখৈরহাটি ➜ মদনপুর <b style="color:#a7f3d0">সরু গ্রামের রাস্তা</b> — দুই পাশে কলা গাছ আর তালগাছ, মাঝখানে সাদা দাগ, 🏙️ মদনপুর ➜ নেত্রকোনা <b style="color:#7dd3fc">শহরের রাস্তা</b><br>🚌 <b style="color:#a7f3d0">মদন বাসস্ট্যান্ডে</b> ভিড় — পার্ক করা বাস, CNG, রিকশা, টিনের দোকান আর মাথার ওপর তারের জট, সাবধানে চালাও!<br>🚙 রাস্তায় <b style="color:#7dd3fc">অন্য গাড়িও চলবে</b> — বাস, ট্রাক, মাইক্রোবাস, সিএনজি আর নানা রঙের গাড়ি!<br>⬅️ বাম লেনে উল্টো দিকের গাড়ি, মাঝখানে ডিভাইডার — নিজের লেনে ওভারটেক করো!<br>ট্রাফিক এড়িয়ে চলো, কয়েন সংগ্রহ করো!<br>❤️❤️❤️ <b style="color:#fda4af">৩ বার সুযোগ</b> — ধাক্কা লাগলে ১টা করে কমবে, ৩ বার ধাক্কা লাগলেই খেলা শেষ!<br>Dodge traffic • Collect coins • Go faster!<br><br><span class="hand-hint"><span class="hand">👆</span> আঙুল টেনে গাড়ি চালাও<br>স্ক্রিনে আঙুল বামে-ডানে টানলেই গাড়ি যাবে</span><br>⚡ গাড়ি নিজে নিজে চলবে — শুধু বাম-ডান করলেই হবে!<br>🟢 <b style="color:#4ade80">⚡ গতি বাড়াও</b> বাটন চেপে ধরে রাখলে গাড়ি জোরে ছুটবে<br>🔴 <b style="color:#f87171">🛑 ব্রেক</b> বাটন চেপে ধরে রাখলে গাড়ি ধীরে হবে / থামবে<br>⛽ উপরে <b style="color:#fde047">তেলের গেজ</b> দেখো — গতি বাড়ালে তেল তাড়াতাড়ি শেষ হবে!<br>⛽ রাস্তার পাশে <b style="color:#fde047">পেট্রোল পাম্প</b> এলে লাল <b>তেলের কন্টিনারের ছবিতে</b> চাপ দাও (কম্পিউটারে F) — খরচ ৩ কয়েন<br>⚠️ তেল শেষ হলে গাড়ি থেমে যাবে, তাই পাম্পে তেল ভরে নিও!<br>◀ ▶ বড় বাটন চেপেও চালাতে পারো<br>📱 <b style="color:#6ee7b7">ঝাঁকি/টিল্ট স্টিয়ারিং</b> চালু করলে ফোন বামে-ডানে <b>কাত করলেই টেসলা সরে যাবে</b> — চালু করার সময় ফোনটা সোজা ধরে রাখো<br>⌨️ কম্পিউটারে: ← → বাম-ডান, <b>↑ / W = গতি বাড়াও</b>, <b>↓ / S = ব্রেক</b>, 🖱️ মাউস টেনেও চালানো যাবে<br>⛶ ফুলস্ক্রিন বাটনে পুরো স্ক্রিনে খেলো<br>📯 <b style="color:#fde047">হর্ন</b> বাটনে চাপ দাও (কম্পিউটারে H) — সামনের গাড়ি সরে যাবে!<br>🗺️ উপরের <b style="color:#6ee7b7">ম্যাপ</b> বাটনে পুরো রুটের বড় ম্যাপ দেখো (কম্পিউটারে M)<br>⏸️ Pause: P অথবা Space</div>
+      <div class="how">🚐⚡ তোমার গাড়ির নাম: <b style="color:#ffd54a">সাগরের টেসলা</b> — সাদা TESLA ভ্যান (ছবির মতো, SAGOR প্লেটসহ) — জানালায় যাত্রীরা দেখা যাবে!<br>🎥 ক্যামেরা গাড়ির <b style="color:#7dd3fc">পেছনে</b> — আসল রেসিং গেমের মতো!<br>🚉 স্টেশন: <b style="color:#ffd54a">বেখৈরহাটি ➜ মদনপুর ➜ নেত্রকোনা ব্রিজ</b><br>🗺️ রুটের জায়গা: <b style="color:#a7f3d0">বেখৈরহাটি ➜ নন্দীপুর ➜ বেইন্না বাজার ➜ তালতলা ➜ মদনপুর ➜ বাইড়া উড়া বাজার ➜ ফচিকা বাজার ➜ আবহাওয়া অফিস ➜ মদন বাসস্ট্যান্ড ➜ আবু আব্বাস কলেজ ➜ কুরপাড় ➜ নেত্রকোনা পুলিশ লাইন ➜ কালাহাটি মোড় ➜ নেত্রকোনা ব্রিজ</b><br>🧑‍🤝‍🧑 প্রতি স্টেশন থেকে <b style="color:#a7f3d0">৩ জন করে যাত্রী</b> উঠবে — মোট ৯ জন!<br>🌾 বেখৈরহাটি ➜ মদনপুর <b style="color:#a7f3d0">সরু গ্রামের রাস্তা</b> — দুই পাশে কলা গাছ আর তালগাছ, মাঝখানে সাদা দাগ, 🏙️ মদনপুর ➜ নেত্রকোনা <b style="color:#7dd3fc">শহরের রাস্তা</b><br>🚌 <b style="color:#a7f3d0">মদন বাসস্ট্যান্ডে</b> ভিড় — পার্ক করা বাস, CNG, রিকশা, টিনের দোকান আর মাথার ওপর তারের জট, সাবধানে চালাও!<br>🚙 রাস্তায় <b style="color:#7dd3fc">অন্য গাড়িও চলবে</b> — বাস, ট্রাক, মাইক্রোবাস, সিএনজি আর নানা রঙের গাড়ি!<br>⬅️ বাম লেনে উল্টো দিকের গাড়ি, মাঝখানে ডিভাইডার — নিজের লেনে ওভারটেক করো!<br>ট্রাফিক এড়িয়ে চলো, কয়েন সংগ্রহ করো!<br>❤️❤️❤️ <b style="color:#fda4af">৩ বার সুযোগ</b> — ধাক্কা লাগলে ১টা করে কমবে, ৩ বার ধাক্কা লাগলেই খেলা শেষ!<br>Dodge traffic • Collect coins • Go faster!<br><br><span class="hand-hint"><span class="hand">👆</span> আঙুল টেনে গাড়ি চালাও<br>স্ক্রিনে আঙুল বামে-ডানে টানলেই গাড়ি যাবে</span><br>⚡ গাড়ি নিজে নিজে চলবে — শুধু বাম-ডান করলেই হবে!<br>🟢 <b style="color:#4ade80">⚡ গতি বাড়াও</b> বাটন চেপে ধরে রাখলে গাড়ি জোরে ছুটবে<br>🔴 <b style="color:#f87171">🛑 ব্রেক</b> বাটন চেপে ধরে রাখলে গাড়ি ধীরে হবে / থামবে<br>⛽ উপরে <b style="color:#fde047">তেলের গেজ</b> দেখো — গতি বাড়ালে তেল তাড়াতাড়ি শেষ হবে!<br>⛽ রাস্তার পাশে <b style="color:#fde047">পেট্রোল পাম্প</b> এলে লাল <b>তেলের কন্টিনারের ছবিতে</b> চাপ দাও (কম্পিউটারে F) — খরচ ৩ কয়েন<br>⚠️ তেল শেষ হলে গাড়ি থেমে যাবে, তাই পাম্পে তেল ভরে নিও!<br>◀ ▶ বড় বাটন চেপেও চালাতে পারো<br>📱 <b style="color:#6ee7b7">টিল্ট স্টিয়ারিং অটো:</b> <b>START চাপলেই নিজে নিজে চালু হবে</b> — অনুমতি চাইলে <b>Allow</b> দাও, ফোনটা সোজা ধরে রাখো, তারপর বামে-ডানে <b>কাত করলেই টেসলা সরে যাবে</b>. উপরে বড় সবুজ ইন্ডিকেটরে দেখা যাবে। বন্ধ করতে উপরের 📱 টিল্ট বাটনে চাপ দাও<br>⌨️ কম্পিউটারে: ← → বাম-ডান, <b>↑ / W = গতি বাড়াও</b>, <b>↓ / S = ব্রেক</b>, 🖱️ মাউস টেনেও চালানো যাবে<br>⛶ ফুলস্ক্রিন বাটনে পুরো স্ক্রিনে খেলো<br>📯 <b style="color:#fde047">হর্ন</b> বাটনে চাপ দাও (কম্পিউটারে H) — সামনের গাড়ি সরে যাবে!<br>🗺️ উপরের <b style="color:#6ee7b7">ম্যাপ</b> বাটনে পুরো রুটের বড় ম্যাপ দেখো (কম্পিউটারে M)<br>⏸️ Pause: P অথবা Space</div>
       <div class="level-picker" role="group" aria-label="খেলার স্তর বেছে নাও">
         <div class="level-title">🎚️ খেলার স্তর বেছে নাও</div>
         <div class="level-options">
@@ -270,7 +280,7 @@
       <div class="best-line">⭐ Best Score / সেরা স্কোর: <span id="bestStart">0</span></div>
       <button class="bigbtn" id="btnStart">▶ খেলা শুরু / START</button>
       <div class="dl-row">
-        <button class="bigbtn tiltbtn" id="btnTiltStart" type="button" aria-pressed="false">📱 ঝাঁকি/টিল্ট স্টিয়ারিং: বন্ধ</button>
+        <button class="bigbtn tiltbtn" id="btnTiltStart" type="button" aria-pressed="false">📱 টিল্ট: START চাপলেই অটো চালু হবে</button>
         <button class="bigbtn installbtn" id="btnInstall">📱 ডাউনলোড / ইনস্টল করো</button>
         <button class="bigbtn sharebtn" id="btnShare" type="button">📤 শেয়ার করো</button>
         <a class="bigbtn zipbtn" id="btnZip" href="https://github.com/sagor905426/sagor-racing-game/archive/refs/heads/main.zip" download>⬇️ অফলাইন ZIP ডাউনলোড</a>
@@ -353,7 +363,7 @@ const scoreEl=el("score"),coinsEl=el("coins"),speedEl=el("speed"),passengersEl=e
 // Starts one step lower on touch/small screens; if measured FPS stays
 // under 40 it steps down further (lower DPR, fewer particles/objects,
 // capped shadowBlur). Visuals stay as close as possible at each step.
-const IS_MOBILE=(window.matchMedia&&matchMedia("(pointer:coarse)").matches)||Math.min(screen.width||999,screen.height||999)<820;
+const IS_MOBILE=(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)||Math.min(screen.width||999,screen.height||999)<820;
 const QUALITY={level:IS_MOBILE?1:0,frames:0,time:0,fps:60};
 const QSETS=[
  {dpr:1.5, dust:48,particles:90,roadSeg:86, roadCount:30,sideSeg:118,sideCount:17,sideSkip:0.10,clouds:5,birds:7,skyline:26,grain:6,shadow:999},
@@ -399,11 +409,14 @@ function getDustSprite(){
 let W=0,H=0,DPR=1;
 let dragTargetX=null,dragOffset=0,dragPointerId=null;
 // ---- Phone tilt steering (DeviceOrientation) ----
-// Off by default; Sagor turns it on with the 📱 button (iOS asks
-// permission on that tap). Neutral angle is calibrated on enable,
-// a small deadzone stops drift, full lock at ~22 degrees of tilt.
-const tiltSteer={enabled:false,value:0,neutral:null,calib:[],lastEvent:0,gotEvent:false};
-const TILT_DEADZONE=3.5,TILT_FULL=22;
+// AUTO-ON: start() calls autoEnableTilt() from the START tap itself, so
+// iOS permission is requested in that same user gesture and Sagor does
+// not have to hunt for a separate button. The 📱 buttons remain as a
+// manual on/off toggle. Neutral is calibrated from the first readings
+// (phone held straight), small deadzone, full lock at ~18 degrees.
+const tiltSteer={enabled:false,value:0,neutral:null,calib:[],lastEvent:0,gotEvent:false,
+  status:"off",enabling:false,optOut:false,autoTried:false};
+const TILT_DEADZONE=2.5,TILT_FULL=18;
 function tiltNormalize(diff){
   const a=Math.abs(diff);
   if(a<=TILT_DEADZONE)return 0;
@@ -3211,8 +3224,7 @@ function update(dt){
     // sensor went quiet (tab hidden / permission lost): ease back to centre
     if(performance.now()-tiltSteer.lastEvent>600)tiltSteer.value*=Math.exp(-dt*6);
     move=clamp(move+tiltSteer.value,-1,1); // tilt works alongside buttons
-    const dot=el("tiltDot");
-    if(dot)dot.style.transform="translate(calc(-50% + "+(tiltSteer.value*26).toFixed(1)+"px),-50%)";
+    updateTiltIndicator();
   }
   const prevX=player.x;
   if(dragTargetX!==null&&move===0){
@@ -3337,7 +3349,7 @@ function continueEndless(){
   initAudio();setEngine(true);
 }
 function start(){
-  initAudio();reset();state="playing";
+  initAudio();autoEnableTilt();reset();state="playing";
   el("startScreen").classList.add("hidden");
   el("overScreen").classList.add("hidden");
   el("pauseScreen").classList.add("hidden");
@@ -3496,76 +3508,143 @@ function bindHold(id,key){
   b.addEventListener("contextmenu",e=>e.preventDefault());
 }
 bindHold("btnLeft","left");bindHold("btnRight","right");
-// ---- Tilt steering on/off, permission, calibration ----
+// ---- Tilt steering: auto-on at START, toggle, permission, calibration ----
+function tiltIsTouch(){
+  return (navigator.maxTouchPoints||0)>0||
+    (window.matchMedia&&window.matchMedia("(pointer:coarse)").matches);
+}
+function updateTiltIndicator(){
+  const badge=el("tiltBadge"),label=el("tiltLabelText"),dot=el("tiltDot"),
+        al=el("tiltArrowL"),ar=el("tiltArrowR"),phone=el("tiltPhone");
+  if(!badge)return;
+  const show=tiltSteer.enabled||tiltSteer.status==="unavailable"||tiltSteer.status==="denied";
+  badge.classList.toggle("show",show);
+  badge.classList.toggle("warn",tiltSteer.status==="unavailable"||tiltSteer.status==="denied");
+  if(dot){
+    const track=el("tiltTrack"),half=track?Math.max(30,track.clientWidth/2-14):72;
+    dot.style.transform="translate(calc(-50% + "+(tiltSteer.value*half).toFixed(1)+"px),-50%)";
+  }
+  if(phone)phone.style.transform="rotate("+(tiltSteer.value*30).toFixed(1)+"deg)";
+  if(al){const on=tiltSteer.value<-0.12;al.style.opacity=on?"1":".35";
+    al.style.transform=on?"scale(1.45)":"scale(1)";}
+  if(ar){const on=tiltSteer.value>0.12;ar.style.opacity=on?"1":".35";
+    ar.style.transform=on?"scale(1.45)":"scale(1)";}
+  if(label){
+    if(tiltSteer.status==="unavailable")
+      label.textContent="⚠️ টিল্ট সেন্সর পাওয়া যাচ্ছে না — আঙুল টেনে চালাও 👆";
+    else if(tiltSteer.status==="denied")
+      label.textContent="⚠️ টিল্টের অনুমতি দেওয়া হয়নি — আঙুল টেনে চালাও 👆";
+    else if(tiltSteer.enabled&&tiltSteer.neutral===null)
+      label.textContent="ফোনটা সোজা ধরে রাখো…";
+    else if(tiltSteer.value<-0.12)label.textContent="◀◀ টেসলা বামে যাচ্ছে";
+    else if(tiltSteer.value>0.12)label.textContent="টেসলা ডানে যাচ্ছে ▶▶";
+    else label.textContent="ফোন বামে-ডানে কাত করো";
+  }
+}
 function syncTiltButtons(){
   const on=tiltSteer.enabled;
-  const hud=el("btnTilt"),startBtn=el("btnTiltStart"),badge=el("tiltBadge");
-  if(hud){hud.textContent=on?"📱 টিল্ট: চালু ✓":"📱 টিল্ট: বন্ধ";
+  const hud=el("btnTilt"),startBtn=el("btnTiltStart");
+  if(hud){hud.textContent=on?"📱 টিল্ট: চালু ✓ (বন্ধ করতে চাপ দাও)":"📱 টিল্ট চালু করো";
     hud.classList.toggle("on",on);hud.setAttribute("aria-pressed",on?"true":"false");}
-  if(startBtn){startBtn.textContent=on?"📱 ঝাঁকি/টিল্ট স্টিয়ারিং: চালু ✓":"📱 ঝাঁকি/টিল্ট স্টিয়ারিং: বন্ধ";
+  if(startBtn){startBtn.textContent=on?"📱 টিল্ট স্টিয়ারিং: চালু ✓":"📱 টিল্ট: START চাপলেই অটো চালু হবে";
     startBtn.classList.toggle("on",on);startBtn.setAttribute("aria-pressed",on?"true":"false");}
-  if(badge)badge.classList.toggle("show",on);
+  updateTiltIndicator();
 }
 function onDeviceOrientation(e){
   if(!tiltSteer.enabled)return;
   const axis=tiltAxis(e);
   if(axis===null||axis===undefined||!isFinite(axis))return;
-  tiltSteer.gotEvent=true;tiltSteer.lastEvent=performance.now();
+  const now=performance.now();
+  if(tiltSteer.gotEvent&&now-tiltSteer.lastEvent<12)return; // dedupe absolute+relative
+  const wasUnavailable=tiltSteer.status==="unavailable";
+  tiltSteer.gotEvent=true;tiltSteer.lastEvent=now;
+  if(wasUnavailable){tiltSteer.status="on";tiltSteer.neutral=null;tiltSteer.calib=[];}
   if(tiltSteer.neutral===null){
-    // calibrate: average the first few readings, phone held straight
     tiltSteer.calib.push(axis);tiltSteer.value=0;
-    if(tiltSteer.calib.length>=6){
-      tiltSteer.neutral=tiltSteer.calib.reduce((a,b)=>a+b,0)/tiltSteer.calib.length;
-      tiltSteer.calib=[];
-      showBanner("📱 টিল্ট স্টিয়ারিং চালু! ফোন বামে-ডানে কাত করো 🚐");
+    if(tiltSteer.calib.length>=3){
+      const sorted=[...tiltSteer.calib].sort((a,b)=>a-b);
+      tiltSteer.neutral=sorted[Math.floor(sorted.length/2)]; // median, held straight
+      tiltSteer.calib=[];tiltSteer.status="on";
+      showBanner("📱 টিল্ট চালু! ফোন বামে-ডানে কাত করলেই টেসলা সরবে 🚐");
+      syncTiltButtons();
     }
-    return;
+    updateTiltIndicator();return;
   }
   const target=tiltNormalize(axis-tiltSteer.neutral);
-  tiltSteer.value+=(target-tiltSteer.value)*0.22; // smooth, no jitter
+  tiltSteer.value+=(target-tiltSteer.value)*0.35; // responsive, still smooth
+  if(Math.abs(target-tiltSteer.value)<0.02)tiltSteer.value=target;
+  updateTiltIndicator();
 }
 function disableTilt(msg){
   tiltSteer.enabled=false;tiltSteer.value=0;tiltSteer.neutral=null;tiltSteer.calib=[];
+  tiltSteer.status="off";tiltSteer.optOut=true;
   window.removeEventListener("deviceorientation",onDeviceOrientation);
+  window.removeEventListener("deviceorientationabsolute",onDeviceOrientation);
   try{localStorage.setItem("sagorTiltSteer","0");}catch(_){}
   syncTiltButtons();
   if(msg)showBanner(msg);
 }
 async function enableTilt(){
+  if(tiltSteer.enabling)return false;
   if(typeof DeviceOrientationEvent==="undefined"){
-    showBanner("📱 এই ফোন/ব্রাউজারে টিল্ট সেন্সর নেই — আঙুল টেনে চালাও 👆");return;
+    tiltSteer.status="unavailable";syncTiltButtons();
+    showBanner("📱 এই ফোন/ব্রাউজারে টিল্ট সেন্সর নেই — আঙুল টেনে চালাও 👆");return false;
   }
-  // iOS 13+ needs explicit permission, asked from this tap
-  if(typeof DeviceOrientationEvent.requestPermission==="function"){
-    let res=null;
-    try{res=await DeviceOrientationEvent.requestPermission();}catch(_){}
-    if(res!=="granted"){
-      showBanner("📱 টিল্টের অনুমতি পাওয়া যায়নি — আঙুল টেনে চালাও 👆");return;
+  tiltSteer.enabling=true;
+  try{
+    // iOS 13+: requestPermission MUST be called synchronously inside the
+    // tap handler (START or the 📱 button) — it is, before any await gap.
+    if(typeof DeviceOrientationEvent.requestPermission==="function"){
+      let res=null;
+      try{res=await DeviceOrientationEvent.requestPermission();}catch(_){}
+      if(res!=="granted"){
+        tiltSteer.status="denied";syncTiltButtons();
+        showBanner("📱 টিল্টের অনুমতি পাওয়া যায়নি — আঙুল টেনে চালাও 👆");return false;
+      }
     }
-  }
-  tiltSteer.enabled=true;tiltSteer.value=0;
-  tiltSteer.neutral=null;tiltSteer.calib=[];tiltSteer.gotEvent=false;
-  tiltSteer.lastEvent=performance.now();
-  window.addEventListener("deviceorientation",onDeviceOrientation);
-  try{localStorage.setItem("sagorTiltSteer","1");}catch(_){}
-  syncTiltButtons();
-  showBanner("📱 ফোনটা সোজা ধরে রাখো — টিল্ট ঠিক করা হচ্ছে…");
-  setTimeout(()=>{
-    if(tiltSteer.enabled&&!tiltSteer.gotEvent)
-      showBanner("📱 সেন্সরের সিগন্যাল আসছে না — লাইভ লিংকে (HTTPS) খুলে আবার চেষ্টা করো");
-  },2600);
+    tiltSteer.enabled=true;tiltSteer.optOut=false;tiltSteer.value=0;
+    tiltSteer.neutral=null;tiltSteer.calib=[];tiltSteer.gotEvent=false;
+    tiltSteer.status="calibrating";tiltSteer.lastEvent=performance.now();
+    window.removeEventListener("deviceorientation",onDeviceOrientation);
+    window.removeEventListener("deviceorientationabsolute",onDeviceOrientation);
+    window.addEventListener("deviceorientation",onDeviceOrientation);
+    window.addEventListener("deviceorientationabsolute",onDeviceOrientation);
+    try{localStorage.setItem("sagorTiltSteer","1");}catch(_){}
+    syncTiltButtons();
+    showBanner("📱 টিল্ট চালু হচ্ছে — ফোনটা সোজা ধরে রাখো…");
+    setTimeout(()=>{
+      if(tiltSteer.enabled&&!tiltSteer.gotEvent){
+        tiltSteer.status="unavailable";syncTiltButtons();
+        showBanner("📱 টিল্ট সেন্সরের সিগন্যাল আসছে না — লাইভ লিংকে (HTTPS) খোলো, নয়তো আঙুল টেনে চালাও 👆");
+      }
+    },2500);
+    return true;
+  }finally{tiltSteer.enabling=false;}
 }
-function toggleTilt(){initAudio();if(tiltSteer.enabled)disableTilt("📱 টিল্ট স্টিয়ারিং বন্ধ");else enableTilt();}
+function autoEnableTilt(){
+  // Called from start() inside the START tap. Touch devices only, so a
+  // desktop does not get a pointless "no sensor" warning. Every START
+  // re-enables (even if toggled off last run); toggle off during play.
+  if(!tiltIsTouch())return;
+  tiltSteer.autoTried=true;
+  if(tiltSteer.enabled){ // recalibrate to how the phone is held now
+    tiltSteer.neutral=null;tiltSteer.calib=[];tiltSteer.value=0;
+    tiltSteer.status="calibrating";syncTiltButtons();return;
+  }
+  enableTilt();
+}
+function toggleTilt(){initAudio();if(tiltSteer.enabled)disableTilt("📱 টিল্ট স্টিয়ারিং বন্ধ — আবার চালু করতে 📱 বাটনে চাপ দাও");else enableTilt();}
 el("btnTilt").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();toggleTilt();});
 el("btnTiltStart").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();toggleTilt();});
-// rotating the phone changes the steering axis: recalibrate, keep it on
 window.addEventListener("orientationchange",()=>{
-  if(tiltSteer.enabled){tiltSteer.neutral=null;tiltSteer.calib=[];tiltSteer.value=0;}
+  if(tiltSteer.enabled){tiltSteer.neutral=null;tiltSteer.calib=[];tiltSteer.value=0;
+    tiltSteer.status="calibrating";syncTiltButtons();}
 });
-document.addEventListener("visibilitychange",()=>{if(document.hidden)tiltSteer.value=0;});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){tiltSteer.value=0;updateTiltIndicator();}});
 syncTiltButtons();
 window.SagorTilt={steer:tiltSteer,normalize:tiltNormalize,axis:tiltAxis,
-  handle:onDeviceOrientation,enable:enableTilt,disable:disableTilt};
+  handle:onDeviceOrientation,enable:enableTilt,disable:disableTilt,auto:autoEnableTilt,
+  indicator:updateTiltIndicator};
 el("btnHorn").addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();honk();});
 el("btnHorn").addEventListener("contextmenu",e=>e.preventDefault());
 bindHold("btnAccel","up");bindHold("btnBrake","down");

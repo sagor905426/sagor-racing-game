@@ -89,6 +89,19 @@
     transform:scale(.92);box-shadow:0 0 0 8px rgba(250,204,21,.35),0 0 42px rgba(250,204,21,.95)}
   #btnHorn.honking{animation:hornShake .12s ease-in-out 4}
   @keyframes hornShake{25%{transform:scale(.92) rotate(-4deg)}75%{transform:scale(.95) rotate(4deg)}}
+  #btnTilt{font-size:15px!important;padding:7px 12px!important;background:linear-gradient(180deg,rgba(30,27,75,.92),rgba(49,46,129,.92))!important;
+    border-color:rgba(165,180,252,.85)!important}
+  #btnTilt.on{background:linear-gradient(180deg,#16a34a,#047857)!important;border-color:#4ade80!important;
+    box-shadow:0 0 16px rgba(74,222,128,.75)}
+  .tiltbtn{background:linear-gradient(92deg,#4f46e5,#0891b2 60%,#059669);box-shadow:0 10px 34px rgba(79,70,229,.5),inset 0 2px 0 rgba(255,255,255,.45);font-size:clamp(16px,4.4vw,20px);padding:13px 28px}
+  .tiltbtn.on{background:linear-gradient(92deg,#16a34a,#059669 60%,#0ea5e9);box-shadow:0 0 26px rgba(74,222,128,.8)}
+  #tiltBadge{position:absolute;top:10px;right:10px;z-index:4;display:none;align-items:center;gap:6px;
+    background:rgba(6,40,28,.62);border:1px solid rgba(110,255,190,.65);border-radius:999px;
+    padding:5px 12px;font-size:13px;font-weight:800;pointer-events:none}
+  #tiltBadge.show{display:flex}
+  #tiltTrack{position:relative;width:64px;height:8px;border-radius:999px;background:rgba(255,255,255,.22)}
+  #tiltDot{position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;
+    background:#4ade80;box-shadow:0 0 10px rgba(74,222,128,.95);transform:translate(-50%,-50%)}
   #btnMap{font-size:17px!important;padding:7px 14px!important;background:linear-gradient(180deg,rgba(5,80,50,.9),rgba(6,78,59,.9))!important;
     border-color:rgba(110,255,190,.8)!important}
   #mapScreen{z-index:9;background:linear-gradient(180deg,rgba(3,20,14,.72),rgba(5,3,20,.92));padding:12px;gap:8px;justify-content:flex-start}
@@ -108,11 +121,13 @@
     transition:width .25s}
   #fuelBox.low{border-color:#f87171;color:#fecaca;animation:fuelBlink .7s ease-in-out infinite}
   @keyframes fuelBlink{50%{background:rgba(127,29,29,.9)}}
-  #btnFuel{position:absolute;left:50%;bottom:calc(148px + env(safe-area-inset-bottom));transform:translateX(-50%);
-    z-index:7;display:none;border:3px solid #fde68a;border-radius:999px;cursor:pointer;color:#451a03;
-    font-weight:900;font-size:clamp(18px,5vw,23px);padding:14px 30px;touch-action:none;
-    background:linear-gradient(180deg,#fde047,#f59e0b);box-shadow:0 0 34px rgba(245,158,11,.9);
+  #btnFuel{position:absolute;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    z-index:7;display:none;width:clamp(84px,22vw,108px);height:clamp(84px,22vw,108px);
+    border:3px solid #fde68a;border-radius:50%;cursor:pointer;padding:10px;touch-action:none;
+    background:radial-gradient(circle at 35% 28%,#fef9c3,#fde047 45%,#f59e0b 100%);
+    box-shadow:0 0 34px rgba(245,158,11,.95),inset 0 -6px 14px rgba(146,64,14,.35);
     animation:fuelPulse .8s ease-in-out infinite}
+  #btnFuel svg{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 5px rgba(69,26,3,.45))}
   #btnFuel.show{display:block}
   @keyframes fuelPulse{50%{transform:translateX(-50%) scale(1.07)}}
   #speedBox.boost{background:rgba(5,80,50,.85);border-color:#4ade80;color:#bbf7d0}
@@ -154,8 +169,9 @@
     <div class="box" id="livesBox" title="সুযোগ / Lives">❤️❤️❤️</div>
     <div class="box" id="levelBox" title="খেলার স্তর / Difficulty">🌿 স্তর: মাঝারি</div>
     <div class="box" id="speedBox">🚗 <span id="speed">0</span> km/h</div>
-    <div class="box" id="fuelBox">⛽ তেল <span id="fuelBar"><span id="fuelFill" style="display:block"></span></span> <span id="fuelPct">100%</span></div>
+    <div class="box" id="fuelBox" aria-label="তেল">⛽ <span id="fuelBar"><span id="fuelFill" style="display:block"></span></span> <span id="fuelPct">100%</span></div>
     <div class="box wide">🚐 সাগরের টেসলা</div>
+    <button id="btnTilt" title="ফোন কাত করে স্টিয়ারিং / Tilt steering" aria-label="টিল্ট স্টিয়ারিং চালু বা বন্ধ করো" aria-pressed="false">📱 টিল্ট: বন্ধ</button>
     <button id="btnMap" title="বড় ম্যাপ / Map (M)" aria-label="বড় ম্যাপ খোলো">🗺️ ম্যাপ</button>
     <span id="volWrap"><button id="btnSound" title="শব্দ চালু/বন্ধ" aria-label="শব্দ চালু/বন্ধ">🔊</button><input id="volSlider" type="range" min="0" max="100" value="90" title="শব্দের ভলিউম" aria-label="শব্দের ভলিউম"></span>
     <button id="btnFullscreen" title="Fullscreen / ফুলস্ক্রিন" aria-label="Fullscreen">⛶</button>
@@ -163,6 +179,7 @@
   <div id="stage">
     <canvas id="game"></canvas>
     <div id="autoBadge">⚡ অটো চলবে</div>
+    <div id="tiltBadge" aria-hidden="true">📱 ◀<span id="tiltTrack"><span id="tiltDot"></span></span>▶</div>
     <div class="overlay" id="startScreen">
       <h1>সাগরের টেসলা</h1>
       <div class="sub" style="margin-top:-6px"><span style="color:#7dd3fc;font-weight:900;letter-spacing:2px">SAGOR RACING</span></div>
@@ -232,7 +249,7 @@
           </g><circle cx="426" cy="198" r="6" fill="#d1d5db"/>
         </g>
       </svg>
-      <div class="how">🚐⚡ তোমার গাড়ির নাম: <b style="color:#ffd54a">সাগরের টেসলা</b> — সাদা TESLA ভ্যান (ছবির মতো, SAGOR প্লেটসহ) — জানালায় যাত্রীরা দেখা যাবে!<br>🎥 ক্যামেরা গাড়ির <b style="color:#7dd3fc">পেছনে</b> — আসল রেসিং গেমের মতো!<br>🚉 স্টেশন: <b style="color:#ffd54a">বেখৈরহাটি ➜ মদনপুর ➜ নেত্রকোনা ব্রিজ</b><br>🗺️ রুটের জায়গা: <b style="color:#a7f3d0">বেখৈরহাটি ➜ নন্দীপুর ➜ বেইন্না বাজার ➜ তালতলা ➜ মদনপুর ➜ বাইড়া উড়া বাজার ➜ ফচিকা বাজার ➜ আবহাওয়া অফিস ➜ মদন বাসস্ট্যান্ড ➜ আবু আব্বাস কলেজ ➜ কুরপাড় ➜ নেত্রকোনা পুলিশ লাইন ➜ কালাহাটি মোড় ➜ নেত্রকোনা ব্রিজ</b><br>🧑‍🤝‍🧑 প্রতি স্টেশন থেকে <b style="color:#a7f3d0">৩ জন করে যাত্রী</b> উঠবে — মোট ৯ জন!<br>🌾 বেখৈরহাটি ➜ মদনপুর <b style="color:#a7f3d0">সরু গ্রামের রাস্তা</b> — দুই পাশে কলা গাছ আর তালগাছ, মাঝখানে সাদা দাগ, 🏙️ মদনপুর ➜ নেত্রকোনা <b style="color:#7dd3fc">শহরের রাস্তা</b><br>🚌 <b style="color:#a7f3d0">মদন বাসস্ট্যান্ডে</b> ভিড় — পার্ক করা বাস, CNG, রিকশা, টিনের দোকান আর মাথার ওপর তারের জট, সাবধানে চালাও!<br>🚙 রাস্তায় <b style="color:#7dd3fc">অন্য গাড়িও চলবে</b> — বাস, ট্রাক, মাইক্রোবাস, সিএনজি আর নানা রঙের গাড়ি!<br>⬅️ বাম লেনে উল্টো দিকের গাড়ি, মাঝখানে ডিভাইডার — নিজের লেনে ওভারটেক করো!<br>ট্রাফিক এড়িয়ে চলো, কয়েন সংগ্রহ করো!<br>❤️❤️❤️ <b style="color:#fda4af">৩ বার সুযোগ</b> — ধাক্কা লাগলে ১টা করে কমবে, ৩ বার ধাক্কা লাগলেই খেলা শেষ!<br>Dodge traffic • Collect coins • Go faster!<br><br><span class="hand-hint"><span class="hand">👆</span> আঙুল টেনে গাড়ি চালাও<br>স্ক্রিনে আঙুল বামে-ডানে টানলেই গাড়ি যাবে</span><br>⚡ গাড়ি নিজে নিজে চলবে — শুধু বাম-ডান করলেই হবে!<br>🟢 <b style="color:#4ade80">⚡ গতি বাড়াও</b> বাটন চেপে ধরে রাখলে গাড়ি জোরে ছুটবে<br>🔴 <b style="color:#f87171">🛑 ব্রেক</b> বাটন চেপে ধরে রাখলে গাড়ি ধীরে হবে / থামবে<br>⛽ উপরে <b style="color:#fde047">তেলের গেজ</b> দেখো — গতি বাড়ালে তেল তাড়াতাড়ি শেষ হবে!<br>⛽ রাস্তার পাশে <b style="color:#fde047">পেট্রোল পাম্প</b> এলে <b>“⛽ তেল ভরো”</b> বাটনে চাপ দাও (কম্পিউটারে F) — খরচ ৩ কয়েন<br>⚠️ তেল শেষ হলে গাড়ি থেমে যাবে, তাই পাম্পে তেল ভরে নিও!<br>◀ ▶ বড় বাটন চেপেও চালাতে পারো<br>⌨️ কম্পিউটারে: ← → বাম-ডান, <b>↑ / W = গতি বাড়াও</b>, <b>↓ / S = ব্রেক</b>, 🖱️ মাউস টেনেও চালানো যাবে<br>⛶ ফুলস্ক্রিন বাটনে পুরো স্ক্রিনে খেলো<br>📯 <b style="color:#fde047">হর্ন</b> বাটনে চাপ দাও (কম্পিউটারে H) — সামনের গাড়ি সরে যাবে!<br>🗺️ উপরের <b style="color:#6ee7b7">ম্যাপ</b> বাটনে পুরো রুটের বড় ম্যাপ দেখো (কম্পিউটারে M)<br>⏸️ Pause: P অথবা Space</div>
+      <div class="how">🚐⚡ তোমার গাড়ির নাম: <b style="color:#ffd54a">সাগরের টেসলা</b> — সাদা TESLA ভ্যান (ছবির মতো, SAGOR প্লেটসহ) — জানালায় যাত্রীরা দেখা যাবে!<br>🎥 ক্যামেরা গাড়ির <b style="color:#7dd3fc">পেছনে</b> — আসল রেসিং গেমের মতো!<br>🚉 স্টেশন: <b style="color:#ffd54a">বেখৈরহাটি ➜ মদনপুর ➜ নেত্রকোনা ব্রিজ</b><br>🗺️ রুটের জায়গা: <b style="color:#a7f3d0">বেখৈরহাটি ➜ নন্দীপুর ➜ বেইন্না বাজার ➜ তালতলা ➜ মদনপুর ➜ বাইড়া উড়া বাজার ➜ ফচিকা বাজার ➜ আবহাওয়া অফিস ➜ মদন বাসস্ট্যান্ড ➜ আবু আব্বাস কলেজ ➜ কুরপাড় ➜ নেত্রকোনা পুলিশ লাইন ➜ কালাহাটি মোড় ➜ নেত্রকোনা ব্রিজ</b><br>🧑‍🤝‍🧑 প্রতি স্টেশন থেকে <b style="color:#a7f3d0">৩ জন করে যাত্রী</b> উঠবে — মোট ৯ জন!<br>🌾 বেখৈরহাটি ➜ মদনপুর <b style="color:#a7f3d0">সরু গ্রামের রাস্তা</b> — দুই পাশে কলা গাছ আর তালগাছ, মাঝখানে সাদা দাগ, 🏙️ মদনপুর ➜ নেত্রকোনা <b style="color:#7dd3fc">শহরের রাস্তা</b><br>🚌 <b style="color:#a7f3d0">মদন বাসস্ট্যান্ডে</b> ভিড় — পার্ক করা বাস, CNG, রিকশা, টিনের দোকান আর মাথার ওপর তারের জট, সাবধানে চালাও!<br>🚙 রাস্তায় <b style="color:#7dd3fc">অন্য গাড়িও চলবে</b> — বাস, ট্রাক, মাইক্রোবাস, সিএনজি আর নানা রঙের গাড়ি!<br>⬅️ বাম লেনে উল্টো দিকের গাড়ি, মাঝখানে ডিভাইডার — নিজের লেনে ওভারটেক করো!<br>ট্রাফিক এড়িয়ে চলো, কয়েন সংগ্রহ করো!<br>❤️❤️❤️ <b style="color:#fda4af">৩ বার সুযোগ</b> — ধাক্কা লাগলে ১টা করে কমবে, ৩ বার ধাক্কা লাগলেই খেলা শেষ!<br>Dodge traffic • Collect coins • Go faster!<br><br><span class="hand-hint"><span class="hand">👆</span> আঙুল টেনে গাড়ি চালাও<br>স্ক্রিনে আঙুল বামে-ডানে টানলেই গাড়ি যাবে</span><br>⚡ গাড়ি নিজে নিজে চলবে — শুধু বাম-ডান করলেই হবে!<br>🟢 <b style="color:#4ade80">⚡ গতি বাড়াও</b> বাটন চেপে ধরে রাখলে গাড়ি জোরে ছুটবে<br>🔴 <b style="color:#f87171">🛑 ব্রেক</b> বাটন চেপে ধরে রাখলে গাড়ি ধীরে হবে / থামবে<br>⛽ উপরে <b style="color:#fde047">তেলের গেজ</b> দেখো — গতি বাড়ালে তেল তাড়াতাড়ি শেষ হবে!<br>⛽ রাস্তার পাশে <b style="color:#fde047">পেট্রোল পাম্প</b> এলে লাল <b>তেলের কন্টিনারের ছবিতে</b> চাপ দাও (কম্পিউটারে F) — খরচ ৩ কয়েন<br>⚠️ তেল শেষ হলে গাড়ি থেমে যাবে, তাই পাম্পে তেল ভরে নিও!<br>◀ ▶ বড় বাটন চেপেও চালাতে পারো<br>📱 <b style="color:#6ee7b7">ঝাঁকি/টিল্ট স্টিয়ারিং</b> চালু করলে ফোন বামে-ডানে <b>কাত করলেই টেসলা সরে যাবে</b> — চালু করার সময় ফোনটা সোজা ধরে রাখো<br>⌨️ কম্পিউটারে: ← → বাম-ডান, <b>↑ / W = গতি বাড়াও</b>, <b>↓ / S = ব্রেক</b>, 🖱️ মাউস টেনেও চালানো যাবে<br>⛶ ফুলস্ক্রিন বাটনে পুরো স্ক্রিনে খেলো<br>📯 <b style="color:#fde047">হর্ন</b> বাটনে চাপ দাও (কম্পিউটারে H) — সামনের গাড়ি সরে যাবে!<br>🗺️ উপরের <b style="color:#6ee7b7">ম্যাপ</b> বাটনে পুরো রুটের বড় ম্যাপ দেখো (কম্পিউটারে M)<br>⏸️ Pause: P অথবা Space</div>
       <div class="level-picker" role="group" aria-label="খেলার স্তর বেছে নাও">
         <div class="level-title">🎚️ খেলার স্তর বেছে নাও</div>
         <div class="level-options">
@@ -253,6 +270,7 @@
       <div class="best-line">⭐ Best Score / সেরা স্কোর: <span id="bestStart">0</span></div>
       <button class="bigbtn" id="btnStart">▶ খেলা শুরু / START</button>
       <div class="dl-row">
+        <button class="bigbtn tiltbtn" id="btnTiltStart" type="button" aria-pressed="false">📱 ঝাঁকি/টিল্ট স্টিয়ারিং: বন্ধ</button>
         <button class="bigbtn installbtn" id="btnInstall">📱 ডাউনলোড / ইনস্টল করো</button>
         <button class="bigbtn sharebtn" id="btnShare" type="button">📤 শেয়ার করো</button>
         <a class="bigbtn zipbtn" id="btnZip" href="https://github.com/sagor905426/sagor-racing-game/archive/refs/heads/main.zip" download>⬇️ অফলাইন ZIP ডাউনলোড</a>
@@ -305,7 +323,7 @@
         <button class="bigbtn" id="btnCloseMap">✖ ম্যাপ বন্ধ করো / CLOSE</button>
       </div>
     </div>
-    <button id="btnFuel" aria-label="তেল ভরো">⛽ তেল ভরো</button>
+    <button id="btnFuel" type="button" aria-label="তেল ভরো"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M28 18h34l10 12v52a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8V26a8 8 0 0 1 6-8z" fill="#dc2626" stroke="#7f1d1d" stroke-width="4"/><path d="M34 18h24v10H34z" fill="#991b1b"/><rect x="66" y="10" width="18" height="12" rx="3" transform="rotate(28 75 16)" fill="#f59e0b" stroke="#92400e" stroke-width="3"/><path d="M32 38l30 34M62 38L32 72" stroke="#fecaca" stroke-width="7" stroke-linecap="round" opacity=".85"/><path d="M47 46c5 7 8 11 8 15a8 8 0 1 1-16 0c0-4 3-8 8-15z" fill="#fde047" stroke="#92400e" stroke-width="2.5"/></svg></button>
     <div id="touch">
       <button class="tbtn" id="btnLeft" aria-label="বামে যাও">◀</button>
       <div id="touchMid">
@@ -380,6 +398,30 @@ function getDustSprite(){
 }
 let W=0,H=0,DPR=1;
 let dragTargetX=null,dragOffset=0,dragPointerId=null;
+// ---- Phone tilt steering (DeviceOrientation) ----
+// Off by default; Sagor turns it on with the 📱 button (iOS asks
+// permission on that tap). Neutral angle is calibrated on enable,
+// a small deadzone stops drift, full lock at ~22 degrees of tilt.
+const tiltSteer={enabled:false,value:0,neutral:null,calib:[],lastEvent:0,gotEvent:false};
+const TILT_DEADZONE=3.5,TILT_FULL=22;
+function tiltNormalize(diff){
+  const a=Math.abs(diff);
+  if(a<=TILT_DEADZONE)return 0;
+  const t=Math.min(1,(a-TILT_DEADZONE)/(TILT_FULL-TILT_DEADZONE));
+  return Math.sign(diff)*Math.pow(t,1.12); // gentle near centre, firm at edges
+}
+function tiltAxis(e){
+  // Steering axis depends on how the screen is rotated: gamma in
+  // portrait, beta in landscape (sign flips with the rotation side).
+  let angle=0;
+  if(window.screen&&screen.orientation&&typeof screen.orientation.angle==="number")angle=screen.orientation.angle;
+  else if(typeof window.orientation==="number")angle=window.orientation;
+  angle=((angle%360)+360)%360;
+  if(angle===90)return e.beta;
+  if(angle===270)return (e.beta===null||e.beta===undefined)?e.beta:-e.beta;
+  if(angle===180)return (e.gamma===null||e.gamma===undefined)?e.gamma:-e.gamma;
+  return e.gamma;
+}
 let lastResizeKey="";
 function resize(){
   const r=stage.getBoundingClientRect();
@@ -2642,6 +2684,23 @@ function drawPlace(pl){
   ctx.restore();
 }
 // ---- Petrol pumps: roadside station, refill animation ----
+// Big jerrycan/fuel-container icon (no text on it, per Sagor)
+function drawJerrycan(cx,cy,s){
+  ctx.save();ctx.translate(cx,cy);ctx.scale(s,s);
+  ctx.fillStyle="#dc2626";ctx.strokeStyle="#7f1d1d";ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(-17,-20);ctx.lineTo(9,-20);ctx.lineTo(19,-9);ctx.lineTo(19,22);
+  ctx.quadraticCurveTo(19,27,14,27);ctx.lineTo(-13,27);ctx.quadraticCurveTo(-18,27,-18,22);
+  ctx.lineTo(-18,-14);ctx.quadraticCurveTo(-18,-20,-17,-20);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle="#991b1b";ctx.fillRect(-12,-20,20,7);
+  ctx.save();ctx.translate(17,-18);ctx.rotate(0.5);ctx.fillStyle="#f59e0b";
+  ctx.strokeStyle="#92400e";ctx.lineWidth=2;roundRect(-4,-5,14,9,2);ctx.fill();ctx.stroke();ctx.restore();
+  ctx.strokeStyle="rgba(254,202,202,.9)";ctx.lineWidth=4.5;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(-11,-4);ctx.lineTo(12,20);ctx.moveTo(12,-4);ctx.lineTo(-11,20);ctx.stroke();
+  ctx.fillStyle="#fde047";ctx.strokeStyle="#92400e";ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.moveTo(0,1);ctx.quadraticCurveTo(7,9,7,13);ctx.quadraticCurveTo(7,19,0,19);
+  ctx.quadraticCurveTo(-7,19,-7,13);ctx.quadraticCurveTo(-7,9,0,1);ctx.fill();ctx.stroke();
+  ctx.restore();
+}
 function drawPump(pm){
   const y=player.y-(pm.at-distance)/0.055;
   if(y<player.y-H*2.8||y>H+460)return;
@@ -2655,26 +2714,20 @@ function drawPump(pm){
       ctx.fillStyle="#475569";ctx.fillRect(cx-2.5*s,y-10*s,5*s,64*s);
       ctx.fillStyle="#b45309";roundRect(cx-30*s,y-52*s,60*s,44*s,7*s);ctx.fill();
       ctx.strokeStyle="#fde68a";ctx.lineWidth=2*s;ctx.stroke();
-      ctx.textAlign="center";ctx.textBaseline="middle";
-      ctx.font=Math.round(20*s)+"px sans-serif";ctx.fillText("⛽",cx,y-38*s);
-      ctx.fillStyle="#fff";ctx.font="900 "+Math.max(7,9*s)+"px sans-serif";
-      ctx.fillText("পেট্রোল",cx,y-17*s);
+      drawJerrycan(cx,y-30*s,0.72*s);
     }else{ // full pump station on the right
       // forecourt
       ctx.fillStyle="rgba(51,65,85,.9)";roundRect(cx-42*s,y-64*s,84*s,138*s,8*s);ctx.fill();
       // canopy
       ctx.fillStyle="#dc2626";roundRect(cx-40*s,y-78*s,80*s,20*s,6*s);ctx.fill();
-      ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";
-      ctx.font="900 "+Math.max(8,11*s)+"px sans-serif";
-      ctx.fillText("⛽ পেট্রোল পাম্প",cx,y-67.5*s);
+      drawJerrycan(cx-18*s,y-68*s,0.34*s);drawJerrycan(cx+18*s,y-68*s,0.34*s);
       ctx.fillStyle="#e2e8f0";ctx.fillRect(cx-36*s,y-58*s,5*s,58*s);ctx.fillRect(cx+31*s,y-58*s,5*s,58*s);
       // two pump machines with glowing displays + hoses
       for(const dx of[-20,14]){
         ctx.fillStyle="#f8fafc";roundRect(cx+dx*s,y-34*s,20*s,44*s,4*s);ctx.fill();
         ctx.strokeStyle="#94a3b8";ctx.lineWidth=1.4*s;ctx.stroke();
         ctx.fillStyle="#0c4a6e";roundRect(cx+(dx+3)*s,y-30*s,14*s,12*s,2*s);ctx.fill();
-        ctx.fillStyle="#7dd3fc";ctx.font="900 "+Math.max(6,7.5*s)+"px sans-serif";
-        ctx.fillText("তেল",cx+(dx+10)*s,y-23.5*s);
+        drawJerrycan(cx+(dx+10)*s,y-24*s,0.22*s);
         ctx.fillStyle="#dc2626";ctx.fillRect(cx+(dx+3)*s,y-14*s,14*s,7*s);
         ctx.strokeStyle="#111827";ctx.lineWidth=2.6*s;ctx.lineCap="round";
         ctx.beginPath();ctx.moveTo(cx+(dx+20)*s,y-24*s);
@@ -2683,10 +2736,9 @@ function drawPump(pm){
       // price board
       ctx.fillStyle="#111827";roundRect(cx-30*s,y+22*s,60*s,30*s,5*s);ctx.fill();
       ctx.strokeStyle="#fde68a";ctx.lineWidth=1.6*s;ctx.stroke();
-      ctx.fillStyle="#fde047";ctx.font="900 "+Math.max(7,9.5*s)+"px sans-serif";
-      ctx.fillText("তেল ভরো",cx,y+32*s);
-      ctx.fillStyle="#fff";ctx.font="800 "+Math.max(6,8*s)+"px sans-serif";
-      ctx.fillText("খরচ: ৩ কয়েন",cx,y+44*s);
+      drawJerrycan(cx-16*s,y+37*s,0.42*s);
+      for(let ci=0;ci<3;ci++){ctx.fillStyle="#fde047";ctx.strokeStyle="#b45309";ctx.lineWidth=1.4*s;
+        ctx.beginPath();ctx.arc(cx+(6+ci*11)*s,y+37*s,4.6*s,0,6.29);ctx.fill();ctx.stroke();}
       // attendant
       drawPerson(cx+34*s,y+58*s,clamp(roadW*0.13,44,64),PEOPLE[5],performance.now()/700,false);
     }
@@ -2700,11 +2752,9 @@ function drawPump(pm){
   g.addColorStop(0,"#92400e");g.addColorStop(0.5,"#d97706");g.addColorStop(1,"#92400e");
   ctx.fillStyle=g;roundRect(bx,by,bw,bh,10);ctx.fill();
   ctx.shadowBlur=sb(0);ctx.strokeStyle="#fde68a";ctx.lineWidth=2.2;ctx.stroke();
-  ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";
-  let fs=Math.max(14,Math.round(bh*0.5));ctx.font="900 "+fs+"px sans-serif";
-  const title="⛽ পেট্রোল পাম্প — তেল ভরো";
-  while(ctx.measureText(title).width>bw-20&&fs>10){fs--;ctx.font="900 "+fs+"px sans-serif";}
-  ctx.fillText(title,W/2,by+bh/2+1);
+  drawJerrycan(W/2-bh*0.85,by+bh/2,bh/58);
+  drawJerrycan(W/2,by+bh/2,bh/46);
+  drawJerrycan(W/2+bh*0.85,by+bh/2,bh/58);
   ctx.restore();
 }
 
@@ -2733,7 +2783,8 @@ function drawRefuel(){
   ctx.strokeStyle="#f59e0b";ctx.lineWidth=1.8;ctx.stroke();
   ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";
   ctx.font="900 "+Math.max(13,Math.round(W*0.04))+"px sans-serif";
-  ctx.fillText("⛽ তেল ভরছে… "+Math.round(fuelPercent())+"%",W/2,by-13);
+  drawJerrycan(W/2-34,by-13,0.55);
+  ctx.fillText(Math.round(fuelPercent())+"%",W/2+16,by-13);
   ctx.fillStyle="rgba(255,255,255,.18)";roundRect(bx,by+2,bw,14,7);ctx.fill();
   const fg=ctx.createLinearGradient(bx,0,bx+bw,0);
   fg.addColorStop(0,"#d97706");fg.addColorStop(1,"#4ade80");
@@ -3099,7 +3150,7 @@ function update(dt){
     const pmNear=nearPump();
     if(pmNear&&fuel<level.fuelMax-1&&!pumpPrompted[pmNear.at]){
       pumpPrompted[pmNear.at]=true;
-      placeToast="⛽ পেট্রোল পাম্প! “তেল ভরো” বাটনে চাপ দাও";placeToastTimer=4;
+      placeToast="⛽ লাল কন্টিনারের ছবিতে চাপ দাও";placeToastTimer=4;
       beep(784,0.12,"sine",0.12);setTimeout(()=>beep(1046,0.16,"sine",0.12),140);
     }
     for(const pl of PLACES){
@@ -3156,6 +3207,13 @@ function update(dt){
   let move=0;
   if(keys.left)move-=1;
   if(keys.right)move+=1;
+  if(tiltSteer.enabled){
+    // sensor went quiet (tab hidden / permission lost): ease back to centre
+    if(performance.now()-tiltSteer.lastEvent>600)tiltSteer.value*=Math.exp(-dt*6);
+    move=clamp(move+tiltSteer.value,-1,1); // tilt works alongside buttons
+    const dot=el("tiltDot");
+    if(dot)dot.style.transform="translate(calc(-50% + "+(tiltSteer.value*26).toFixed(1)+"px),-50%)";
+  }
   const prevX=player.x;
   if(dragTargetX!==null&&move===0){
     // gentle finger-follow: ease toward finger, capped lateral speed
@@ -3438,6 +3496,76 @@ function bindHold(id,key){
   b.addEventListener("contextmenu",e=>e.preventDefault());
 }
 bindHold("btnLeft","left");bindHold("btnRight","right");
+// ---- Tilt steering on/off, permission, calibration ----
+function syncTiltButtons(){
+  const on=tiltSteer.enabled;
+  const hud=el("btnTilt"),startBtn=el("btnTiltStart"),badge=el("tiltBadge");
+  if(hud){hud.textContent=on?"📱 টিল্ট: চালু ✓":"📱 টিল্ট: বন্ধ";
+    hud.classList.toggle("on",on);hud.setAttribute("aria-pressed",on?"true":"false");}
+  if(startBtn){startBtn.textContent=on?"📱 ঝাঁকি/টিল্ট স্টিয়ারিং: চালু ✓":"📱 ঝাঁকি/টিল্ট স্টিয়ারিং: বন্ধ";
+    startBtn.classList.toggle("on",on);startBtn.setAttribute("aria-pressed",on?"true":"false");}
+  if(badge)badge.classList.toggle("show",on);
+}
+function onDeviceOrientation(e){
+  if(!tiltSteer.enabled)return;
+  const axis=tiltAxis(e);
+  if(axis===null||axis===undefined||!isFinite(axis))return;
+  tiltSteer.gotEvent=true;tiltSteer.lastEvent=performance.now();
+  if(tiltSteer.neutral===null){
+    // calibrate: average the first few readings, phone held straight
+    tiltSteer.calib.push(axis);tiltSteer.value=0;
+    if(tiltSteer.calib.length>=6){
+      tiltSteer.neutral=tiltSteer.calib.reduce((a,b)=>a+b,0)/tiltSteer.calib.length;
+      tiltSteer.calib=[];
+      showBanner("📱 টিল্ট স্টিয়ারিং চালু! ফোন বামে-ডানে কাত করো 🚐");
+    }
+    return;
+  }
+  const target=tiltNormalize(axis-tiltSteer.neutral);
+  tiltSteer.value+=(target-tiltSteer.value)*0.22; // smooth, no jitter
+}
+function disableTilt(msg){
+  tiltSteer.enabled=false;tiltSteer.value=0;tiltSteer.neutral=null;tiltSteer.calib=[];
+  window.removeEventListener("deviceorientation",onDeviceOrientation);
+  try{localStorage.setItem("sagorTiltSteer","0");}catch(_){}
+  syncTiltButtons();
+  if(msg)showBanner(msg);
+}
+async function enableTilt(){
+  if(typeof DeviceOrientationEvent==="undefined"){
+    showBanner("📱 এই ফোন/ব্রাউজারে টিল্ট সেন্সর নেই — আঙুল টেনে চালাও 👆");return;
+  }
+  // iOS 13+ needs explicit permission, asked from this tap
+  if(typeof DeviceOrientationEvent.requestPermission==="function"){
+    let res=null;
+    try{res=await DeviceOrientationEvent.requestPermission();}catch(_){}
+    if(res!=="granted"){
+      showBanner("📱 টিল্টের অনুমতি পাওয়া যায়নি — আঙুল টেনে চালাও 👆");return;
+    }
+  }
+  tiltSteer.enabled=true;tiltSteer.value=0;
+  tiltSteer.neutral=null;tiltSteer.calib=[];tiltSteer.gotEvent=false;
+  tiltSteer.lastEvent=performance.now();
+  window.addEventListener("deviceorientation",onDeviceOrientation);
+  try{localStorage.setItem("sagorTiltSteer","1");}catch(_){}
+  syncTiltButtons();
+  showBanner("📱 ফোনটা সোজা ধরে রাখো — টিল্ট ঠিক করা হচ্ছে…");
+  setTimeout(()=>{
+    if(tiltSteer.enabled&&!tiltSteer.gotEvent)
+      showBanner("📱 সেন্সরের সিগন্যাল আসছে না — লাইভ লিংকে (HTTPS) খুলে আবার চেষ্টা করো");
+  },2600);
+}
+function toggleTilt(){initAudio();if(tiltSteer.enabled)disableTilt("📱 টিল্ট স্টিয়ারিং বন্ধ");else enableTilt();}
+el("btnTilt").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();toggleTilt();});
+el("btnTiltStart").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();toggleTilt();});
+// rotating the phone changes the steering axis: recalibrate, keep it on
+window.addEventListener("orientationchange",()=>{
+  if(tiltSteer.enabled){tiltSteer.neutral=null;tiltSteer.calib=[];tiltSteer.value=0;}
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)tiltSteer.value=0;});
+syncTiltButtons();
+window.SagorTilt={steer:tiltSteer,normalize:tiltNormalize,axis:tiltAxis,
+  handle:onDeviceOrientation,enable:enableTilt,disable:disableTilt};
 el("btnHorn").addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();honk();});
 el("btnHorn").addEventListener("contextmenu",e=>e.preventDefault());
 bindHold("btnAccel","up");bindHold("btnBrake","down");
